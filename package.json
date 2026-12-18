@@ -11,9 +11,9 @@
   "homepage": "https://amo-hover.vercel.app/",
   "repository": {
     "type": "git",
-    "url": "https://github.com/dev-amolrakh/Amo-a-hover-animation-library.git"
+    "url": "https://github.com/dev-amolrakh/Amo-Motion.git"
   },
   "bugs": {
-    "url": "https://github.com/dev-amolrakh/Amo-a-hover-animation-library/issues"
+    "url": "https://github.com/dev-amolrakh/Amo-Motion/issues"
   }
 }
