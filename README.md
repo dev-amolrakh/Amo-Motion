@@ -1,14 +1,19 @@
-# Amo - Hover Animation Library
+# Amo Motion
+
+> Formerly **amo-hover-library**. Same class names: nothing to change in existing pages.
 
 **Live Demo:** https://amo-hover.vercel.app/
 
-Amo is a CSS-first hover animation library for polished web micro-interactions. It provides reusable effects for **buttons, cards, text, icons, images, navigation links, badges, and list items**, with a standalone interactive showcase.
+Amo Motion is a CSS-first motion library for polished web micro-interactions. It provides hover effects for **buttons, cards, text, icons, images, navigation links, badges, and list items**, plus interactive **toggle groups, switches and floating docks** (liquid goo thumbs, edge tabs, a dock-to-edge handoff), with a standalone interactive showcase.
 
 > Designed to be copied into real projects: pick an effect, copy its HTML/CSS, and customize the CSS variables.
 
 ## Highlights
 
 - 40+ button hover effects
+- 12 toggle groups (segmented controls): slide, spring, liquid goo, elastic stretch, underline, ghost ring, glow, gradient, bloom, flip, neon, vertical
+- 12 switches: classic, squish, liquid, bounce, day/night, cross-to-check, neon, roll, ripple, line, on/off text, radial fill
+- 8 docks: liquid capsule, compact, right-edge tab, dock-to-edge handoff, message stack, magnify, label pop, speed dial
 - Card, text, icon, image, navigation, badge, and list interactions
 - CSS-first implementation with minimal JavaScript for pointer-aware effects
 - Custom fill/text colors, duration, easing, and radius through CSS variables
@@ -20,10 +25,10 @@ Amo is a CSS-first hover animation library for polished web micro-interactions. 
 ## Project structure
 
 ```text
-amo-hover-library/
+amo-motion/
 ├── src/
 │   ├── amo.css          # Core animation library
-│   └── amo.js           # Optional pointer-aware helpers
+│   └── amo.js           # Optional helpers: pointer effects, docks, goo filters
 ├── demo/
 │   ├── index.html       # Full interactive showcase
 │   └── page.css         # Showcase-only page styles
@@ -83,6 +88,63 @@ The same CSS-variable approach is used across the component families. Some effec
 | Navigation | `.nav-link`  | `.nv-*`       | `.nv-underline` |
 | Badges     | `.badge`     | `.bd-*`       | `.bd-glow`      |
 | List items | `.list-item` | `.li-*`       | `.li-border`    |
+| Toggle groups | `.tg`     | `.tg-*`       | `.tg-liquid`    |
+| Switches   | `.switch`    | `.sw-*`       | `.sw-daynight`  |
+| Docks      | `.dock`      | `.dk-*`       | `.dk-edge`      |
+
+## Toggle groups
+
+A segmented switch made of radio inputs. The thumb follows the checked input through CSS `:has()`; no script is needed. Up to five options.
+
+```html
+<div class="tg tg-spring" role="radiogroup" aria-label="View">
+  <span class="tg__thumb" aria-hidden="true"></span>
+  <label class="tg__item"><input type="radio" name="view" checked /><span>Grid</span></label>
+  <label class="tg__item"><input type="radio" name="view" /><span>List</span></label>
+</div>
+```
+
+- Buttons work too: use `<button class="tg__item" aria-pressed="true">` and add `data-amo-toggle` to the group (amo.js keeps one pressed and handles the arrow keys).
+- Each option can have its own thumb color: `--tint-1` ... `--tint-5` and text colors `--on-1` ... `--on-5` on the group.
+- `.tg-liquid` uses an SVG goo filter (`#amo-goo`); `amo.js` adds it to the page by itself, or copy it from the demo's "Copy HTML". Its thumb layer is `<span class="tg__goo"><span class="tg__thumb"></span><span class="tg__drop"></span><span class="tg__drop"></span></span>`.
+- `.tg-stretch` needs `amo.js` to know which way the thumb moves; without it, it simply slides.
+
+## Switches
+
+```html
+<label class="switch sw-ios">
+  <input type="checkbox" role="switch" />
+  <span class="switch__track" aria-hidden="true"><span class="switch__thumb"></span></span>
+  <span class="switch__label">Notifications</span>
+</label>
+```
+
+Size with `--sw-w`, `--sw-h` and `--sw-gap`. `.sw-liquid` uses the `#amo-goo-sm` filter (added by `amo.js`).
+
+## Docks
+
+Floating capsules of actions. The two-app dock is a toggle group with the dock skin:
+
+```html
+<div class="tg tg-liquid dock dk-capsule is-floating" role="radiogroup" aria-label="Assistant or chat">
+  <span class="tg__goo" aria-hidden="true"><span class="tg__thumb"></span><span class="tg__drop"></span><span class="tg__drop"></span></span>
+  <label class="tg__item"><input type="radio" name="app" checked /><svg>...</svg><span>JAGO</span></label>
+  <label class="tg__item"><input type="radio" name="app" /><svg>...</svg><span>Chat</span><b class="dock__badge">3</b></label>
+</div>
+```
+
+| Dock | Classes | Notes |
+| --- | --- | --- |
+| Liquid capsule | `tg tg-liquid dock dk-capsule` | Gooey thumb, color per app, bobbing badge |
+| Compact | `tg dock dk-compact` | Icons only; names grow out on hover/focus. Add `data-amo-shrink` to a capsule to switch to compact while the page scrolls down |
+| Edge tab | `tg tg-liquid dock dk-edge` | Vertical tab flush with the right edge |
+| Handoff | `dk-handoff` with `data-amo-handoff` | Capsule leaves, edge tab slides in beside a `.dock__panel`; buttons with `data-amo-open="0"`/`"1"`, `data-amo-close`, Escape |
+| Message stack | `dock dk-stack` + `.dock__card` | Cards fan out on hover/focus |
+| Magnify | `dock dk-magnify` + `.dock__btn` | Neighbors grow with the hovered icon |
+| Label pop | `dock dk-tips` + `.dock__tip` | Spring tooltips |
+| Speed dial | `dock dk-fab` with `data-amo-fab` | `.dock__main` opens it; hover and focus too |
+
+Add `is-floating` to pin a dock to the bottom right of the window (`dk-edge` pins to the right edge).
 
 ## Pointer-aware effects
 
@@ -98,12 +160,13 @@ Examples include:
 - `.im-parallax`
 - `.nv-group`
 - `.tx-scramble`
+- `.tg-stretch`, `[data-amo-toggle]`, `[data-amo-handoff]`, `[data-amo-fab]`, `[data-amo-shrink]` and the goo filters of `.tg-liquid` / `.sw-liquid`
 
 If you only use CSS-only effects, `amo.js` is optional.
 
 ## Reduced motion
 
-Amo respects the user's motion preference with `@media (prefers-reduced-motion: reduce)` rules. Keep this behavior intact when adapting individual effects.
+Amo Motion respects the user's motion preference with `@media (prefers-reduced-motion: reduce)` rules. Keep this behavior intact when adapting individual effects.
 
 ## Interactive demo
 
@@ -130,7 +193,7 @@ The demo lets you:
 
 ## Browser support
 
-Amo uses modern CSS features such as custom properties, transforms, transitions, animations, `clip-path`, gradients, and 3D transforms. Effects can vary by browser depending on support for individual CSS features.
+Amo Motion uses modern CSS features such as custom properties, `:has()` (toggle groups, switches, docks), `color-mix()`, SVG filters, transforms, transitions, animations, `clip-path`, gradients, and 3D transforms. Effects can vary by browser depending on support for individual CSS features.
 
 For production use, test the specific effects you depend on in your browser support matrix.
 
@@ -144,7 +207,7 @@ For production use, test the specific effects you depend on in your browser supp
 
 ## Design philosophy
 
-Amo is intentionally not a JavaScript animation framework. The core motion is expressed with CSS so effects remain easy to inspect, copy, override, and remove.
+Amo Motion is intentionally not a JavaScript animation framework. The core motion is expressed with CSS so effects remain easy to inspect, copy, override, and remove.
 
 JavaScript is reserved for interactions that depend on pointer position or dynamic text state.
 

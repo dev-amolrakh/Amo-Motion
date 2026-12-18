@@ -2,7 +2,7 @@
 
 ## Supported versions
 
-Security fixes are applied to the latest published version of Amo.
+Security fixes are applied to the latest published version of Amo Motion.
 
 ## Reporting a vulnerability
 

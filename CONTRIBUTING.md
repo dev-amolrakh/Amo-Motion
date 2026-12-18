@@ -1,6 +1,6 @@
-# Contributing to Amo
+# Contributing to Amo Motion
 
-Thanks for contributing to Amo.
+Thanks for contributing to Amo Motion.
 
 ## Before opening an issue
 

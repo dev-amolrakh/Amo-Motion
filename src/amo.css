@@ -1312,6 +1312,506 @@
 .li-color:is(:hover, :focus-visible, .is-playing) .list-item__meta { color: var(--fill); }
 
 /* ==========================================================================
+   TOGGLE GROUPS: base. A segmented switch: radio inputs (or buttons with
+   aria-pressed) move the thumb through :has(), no script needed.
+   Items are <label> or <button>; the thumb, drops and goo are <span>s.
+   ========================================================================== */
+.tg {
+  --tg-i: 0; --tg-n: 2; --tg-pad: 4px; --tg-h: 2.5rem; --tg-min: 4.5rem;
+  --tg-slot: calc((100% - 2 * var(--tg-pad)) / var(--tg-n));
+  --tg-tint: var(--tint-1, var(--fill)); --tg-on: var(--on-1, var(--on));
+  position: relative; isolation: isolate;
+  display: inline-grid; grid-auto-flow: column; grid-auto-columns: minmax(var(--tg-min), 1fr);
+  max-inline-size: 100%; padding: var(--tg-pad);
+  border: 1px solid var(--line); border-radius: var(--radius);
+  background: var(--card); color: var(--ink-2);
+  font: inherit; font-size: .9375rem; font-weight: 600;
+}
+.tg:has(> .tg__item:nth-of-type(3)) { --tg-n: 3; }
+.tg:has(> .tg__item:nth-of-type(4)) { --tg-n: 4; }
+.tg:has(> .tg__item:nth-of-type(5)) { --tg-n: 5; }
+.tg:has(> .tg__item:nth-of-type(2) > input:checked),
+.tg:has(> .tg__item:nth-of-type(2)[aria-pressed="true"]) { --tg-i: 1; --tg-tint: var(--tint-2, var(--fill)); --tg-on: var(--on-2, var(--on)); }
+.tg:has(> .tg__item:nth-of-type(3) > input:checked),
+.tg:has(> .tg__item:nth-of-type(3)[aria-pressed="true"]) { --tg-i: 2; --tg-tint: var(--tint-3, var(--fill)); --tg-on: var(--on-3, var(--on)); }
+.tg:has(> .tg__item:nth-of-type(4) > input:checked),
+.tg:has(> .tg__item:nth-of-type(4)[aria-pressed="true"]) { --tg-i: 3; --tg-tint: var(--tint-4, var(--fill)); --tg-on: var(--on-4, var(--on)); }
+.tg:has(> .tg__item:nth-of-type(5) > input:checked),
+.tg:has(> .tg__item:nth-of-type(5)[aria-pressed="true"]) { --tg-i: 4; --tg-tint: var(--tint-5, var(--fill)); --tg-on: var(--on-5, var(--on)); }
+.tg__item {
+  position: relative; z-index: 1;
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  min-inline-size: 0; block-size: var(--tg-h); padding: 0 1rem;
+  border: 0; border-radius: max(0px, calc(var(--radius) - var(--tg-pad)));
+  background: none; color: inherit; font: inherit;
+  white-space: nowrap; cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent;
+  transition: color calc(var(--dur) * .6) ease calc(var(--dur) * .15);
+}
+.tg__item > input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: inherit; }
+.tg__item:hover { color: var(--ink); }
+.tg__item:has(> input:checked),
+.tg__item[aria-pressed="true"] { color: var(--tg-on); }
+.tg__item:has(> input:focus-visible),
+.tg__item:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.tg__item:has(> input:disabled) { opacity: .45; cursor: not-allowed; }
+.tg__item svg { flex: none; inline-size: 1.15em; block-size: 1.15em; }
+.tg__thumb {
+  position: absolute; z-index: 0;
+  top: var(--tg-pad); left: calc(var(--tg-pad) + var(--tg-i) * var(--tg-slot));
+  inline-size: var(--tg-slot); block-size: calc(100% - 2 * var(--tg-pad));
+  border-radius: max(0px, calc(var(--radius) - var(--tg-pad)));
+  background: var(--tg-tint); pointer-events: none;
+  transition: left var(--t), background-color var(--t), box-shadow var(--t);
+}
+
+/* 01  Sliding pill: the thumb glides under the chosen option */
+.tg-slide .tg__item { transition: color calc(var(--dur) * .6) ease calc(var(--dur) * .15), scale .2s ease; }
+.tg-slide .tg__item:active { scale: .94; }
+
+/* 02  Spring: the thumb overshoots and settles */
+.tg-spring .tg__thumb { transition: left calc(var(--dur) * 1.3) cubic-bezier(.5, 1.7, .45, .8), background-color var(--t); }
+.tg-spring .tg__item:has(> input:checked) svg,
+.tg-spring .tg__item[aria-pressed="true"] svg { animation: tg-pop calc(var(--dur) * 1.1) cubic-bezier(.3, 1.8, .5, 1); }
+@keyframes tg-pop { 40% { scale: 1.35; } }
+
+/* 03  Liquid goo: two drops trail the thumb and melt into it (needs the #amo-goo SVG filter) */
+.tg-liquid { --tg-d1: 26px; --tg-d2: 16px; }
+.tg-liquid .tg__goo { position: absolute; inset: 0; z-index: 0; overflow: hidden; border-radius: inherit; filter: url(#amo-goo); pointer-events: none; }
+.tg-liquid .tg__thumb {
+  transition:
+    left calc(var(--dur) * .9) cubic-bezier(.6, -.2, .2, 1.3),
+    inline-size .3s ease,
+    background-color calc(var(--dur) * .8);
+}
+.tg-liquid .tg__drop {
+  --d: var(--tg-d1);
+  position: absolute; top: 50%; left: calc(var(--tg-pad) + (var(--tg-i) + .5) * var(--tg-slot));
+  inline-size: var(--d); block-size: var(--d); margin: calc(var(--d) / -2) 0 0 calc(var(--d) / -2);
+  border-radius: 50%; background: var(--tg-tint);
+  transition:
+    left calc(var(--dur) * 1.55) cubic-bezier(.7, 0, .3, 1) calc(var(--dur) * .07),
+    top calc(var(--dur) * 1.55) cubic-bezier(.7, 0, .3, 1) calc(var(--dur) * .07),
+    opacity .2s,
+    background-color calc(var(--dur) * .8);
+}
+.tg-liquid .tg__drop + .tg__drop {
+  --d: var(--tg-d2);
+  transition-duration: calc(var(--dur) * 1.9), calc(var(--dur) * 1.9), .2s, calc(var(--dur) * .8);
+  transition-delay: calc(var(--dur) * .18), calc(var(--dur) * .18), 0s, 0s;
+}
+
+/* 04  Elastic stretch: the leading edge arrives first, the tail catches up (direction from the small script) */
+.tg-stretch .tg__thumb {
+  inline-size: auto;
+  right: calc(var(--tg-pad) + (var(--tg-n) - 1 - var(--tg-i)) * var(--tg-slot));
+  transition: left var(--t), right var(--t), background-color var(--t);
+}
+.tg-stretch[data-dir="next"] .tg__thumb {
+  transition: right calc(var(--dur) * .55) var(--ease), left calc(var(--dur) * .55) var(--ease) calc(var(--dur) * .3), background-color var(--t);
+}
+.tg-stretch[data-dir="prev"] .tg__thumb {
+  transition: left calc(var(--dur) * .55) var(--ease), right calc(var(--dur) * .55) var(--ease) calc(var(--dur) * .3), background-color var(--t);
+}
+
+/* 05  Underline: a bar slides along the bottom */
+.tg-underline { border-color: transparent; border-radius: 0; background: transparent; box-shadow: inset 0 -1px 0 var(--line); }
+.tg-underline .tg__thumb {
+  top: auto; bottom: 0; block-size: 3px; border-radius: 3px;
+  left: calc(var(--tg-pad) + var(--tg-i) * var(--tg-slot) + .75rem); inline-size: calc(var(--tg-slot) - 1.5rem);
+  transition: left calc(var(--dur) * 1.1) cubic-bezier(.5, 1.5, .5, .9), background-color var(--t);
+}
+.tg-underline .tg__item:has(> input:checked),
+.tg-underline .tg__item[aria-pressed="true"] { color: var(--ink); }
+
+/* 06  Ghost ring: an outlined thumb, the chosen label takes its color */
+.tg-outline .tg__thumb { background: transparent; box-shadow: inset 0 0 0 2px var(--tg-tint); }
+.tg-outline .tg__item:has(> input:checked),
+.tg-outline .tg__item[aria-pressed="true"] { color: var(--tg-tint); }
+
+/* 07  Breathing glow: the thumb glows and slowly breathes */
+.tg-glow .tg__thumb {
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--tg-tint) 60%, transparent), 0 .35rem 1.3rem -.25rem var(--tg-tint);
+  animation: tg-breathe 2.6s ease-in-out infinite;
+}
+@keyframes tg-breathe {
+  50% { box-shadow: 0 0 0 4px color-mix(in srgb, var(--tg-tint) 18%, transparent), 0 .45rem 1.7rem 0 var(--tg-tint); }
+}
+
+/* 08  Gradient track: a three-tone gradient shifts as the thumb travels */
+.tg-gradient .tg__thumb {
+  background: linear-gradient(90deg, var(--fill), color-mix(in srgb, var(--fill) 45%, #f0a830), color-mix(in srgb, var(--fill) 40%, #6c5ce7)) 0 0 / 300% 100%;
+  background-position: calc(var(--tg-i) / max(1, var(--tg-n) - 1) * 100%) 0;
+  transition: left var(--t), background-position var(--t);
+}
+
+/* 09  Bloom: no slide, a circle blooms behind the chosen option */
+.tg-bloom .tg__item::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  border-radius: inherit; background: var(--fill);
+  clip-path: circle(0 at 50% 50%); transition: clip-path var(--t);
+}
+.tg-bloom .tg__item:has(> input:checked)::before,
+.tg-bloom .tg__item[aria-pressed="true"]::before { clip-path: circle(75% at 50% 50%); }
+.tg-bloom .tg__item:has(> input:checked),
+.tg-bloom .tg__item[aria-pressed="true"] { color: var(--on); }
+
+/* 10  Flip label: the chosen label turns over as the thumb arrives */
+.tg-flip .tg__item > span { display: inline-block; transition: transform calc(var(--dur) * 1.2) var(--ease); }
+.tg-flip .tg__item:has(> input:checked) > span,
+.tg-flip .tg__item[aria-pressed="true"] > span { transform: rotateX(360deg); }
+
+/* 11  Neon: a dark capsule, a glowing tube for a thumb */
+.tg-neon { --tg-neon: color-mix(in srgb, var(--fill) 55%, #fff); background: #121110; border-color: #2b2826; color: #8d8780; }
+.tg-neon .tg__thumb {
+  background: color-mix(in srgb, var(--tg-neon) 14%, transparent);
+  box-shadow: inset 0 0 0 1px var(--tg-neon), 0 0 .9rem color-mix(in srgb, var(--tg-neon) 55%, transparent), inset 0 0 .7rem color-mix(in srgb, var(--tg-neon) 35%, transparent);
+}
+.tg-neon .tg__item:hover { color: #d9d4cc; }
+.tg-neon .tg__item:has(> input:checked),
+.tg-neon .tg__item[aria-pressed="true"] { color: #fff; text-shadow: 0 0 .5rem var(--tg-neon); }
+
+/* 12  Vertical stack: rows instead of columns, the thumb springs between them */
+.tg-vertical { grid-auto-flow: row; grid-auto-rows: 1fr; grid-auto-columns: auto; min-inline-size: 10rem; border-radius: min(var(--radius), 1.25rem); }
+.tg-vertical .tg__item { justify-content: flex-start; border-radius: max(0px, calc(min(var(--radius), 1.25rem) - var(--tg-pad))); }
+.tg-vertical .tg__thumb {
+  left: var(--tg-pad); top: calc(var(--tg-pad) + var(--tg-i) * var(--tg-slot));
+  inline-size: calc(100% - 2 * var(--tg-pad)); block-size: var(--tg-slot);
+  border-radius: max(0px, calc(min(var(--radius), 1.25rem) - var(--tg-pad)));
+  transition: top calc(var(--dur) * 1.2) cubic-bezier(.5, 1.5, .5, .9), background-color var(--t);
+}
+
+/* ==========================================================================
+   DOCKS: base. Floating capsules of actions. The switching docks are toggle
+   groups with the dock skin: class="tg tg-liquid dock dk-capsule".
+   ========================================================================== */
+.dock {
+  position: relative; display: inline-flex; align-items: center; gap: .25rem; padding: 6px;
+  border: 1px solid color-mix(in srgb, var(--fill) 45%, transparent);
+  border-radius: var(--radius); background: var(--card); color: var(--ink-2);
+  box-shadow: 0 .9rem 2.1rem rgb(20 20 19 / .16);
+  font: inherit; font-weight: 700;
+}
+.dock.tg { --tg-pad: 6px; --tg-h: 3.25rem; display: inline-grid; gap: 0; padding: var(--tg-pad); }
+.dock.is-floating { position: fixed; right: 1.5rem; bottom: 1.5rem; z-index: 40; }
+.dock__btn {
+  position: relative; display: grid; place-items: center;
+  inline-size: 2.75rem; block-size: 2.75rem; padding: 0;
+  border: 0; border-radius: max(0px, calc(var(--radius) - 6px));
+  background: transparent; color: inherit; font: inherit; cursor: pointer;
+  transition: background-color .2s, color .2s;
+}
+.dock__btn:hover { background: var(--stage); color: var(--ink); }
+.dock__btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.dock__btn svg { inline-size: 1.25rem; block-size: 1.25rem; }
+.dock__badge {
+  position: absolute; top: -.55rem; right: .5rem; z-index: 3;
+  min-inline-size: 1.375rem; block-size: 1.375rem; padding: 0 .375rem;
+  border: 2px solid var(--card); border-radius: 1rem;
+  background: var(--fill); color: var(--on);
+  font-size: .6875rem; font-weight: 800; line-height: 1.125rem; text-align: center;
+  animation: dock-bob 2.4s ease-in-out infinite;
+}
+@keyframes dock-bob { 0%, 70%, 100% { transform: translateY(0); } 80% { transform: translateY(-3px); } }
+
+/* 01  Liquid capsule: the JAGO | Chat dock. A gooey thumb flows between the two and changes color on the way */
+.dk-capsule {
+  --tg-d1: 32px; --tg-d2: 20px; --tint-2: var(--ink); --on-2: var(--card);
+  grid-auto-columns: auto; font-size: .9375rem; letter-spacing: .01em;
+}
+.dk-capsule > .tg__item { inline-size: 7.25rem; padding: 0; transition: color .35s, inline-size .3s ease; }
+.dk-capsule .tg__item > span { overflow: hidden; max-inline-size: 5rem; transition: max-inline-size .3s ease, margin .3s ease, opacity .2s; }
+
+/* 02  Compact dock: icons only (the scrolled-down state); pointing at one grows its name out, the capsule with it */
+.dk-compact { --w1: var(--tg-h); --w2: var(--tg-h); --w3: var(--tg-h); --dk-full: 7.25rem; --tg-h: 2.75rem; grid-auto-columns: auto; }
+.dk-compact > .tg__item { padding: 0; transition: color .35s, inline-size .3s ease; }
+.dk-compact > .tg__item:nth-of-type(1) { inline-size: var(--w1); }
+.dk-compact > .tg__item:nth-of-type(2) { inline-size: var(--w2); }
+.dk-compact > .tg__item:nth-of-type(3) { inline-size: var(--w3); }
+.dk-compact:has(> .tg__item:nth-of-type(1):hover, > .tg__item:nth-of-type(1) > input:focus-visible, > .tg__item:nth-of-type(1):focus-visible) { --w1: var(--dk-full); }
+.dk-compact:has(> .tg__item:nth-of-type(2):hover, > .tg__item:nth-of-type(2) > input:focus-visible, > .tg__item:nth-of-type(2):focus-visible) { --w2: var(--dk-full); }
+.dk-compact:has(> .tg__item:nth-of-type(3):hover, > .tg__item:nth-of-type(3) > input:focus-visible, > .tg__item:nth-of-type(3):focus-visible) { --w3: var(--dk-full); }
+.dk-compact .tg__item > span { overflow: hidden; max-inline-size: 0; margin-inline-start: -.5rem; opacity: 0; transition: max-inline-size .3s ease, margin .3s ease, opacity .2s; }
+.dk-compact .tg__item:is(:hover, :focus-visible, :has(> input:focus-visible)) > span { max-inline-size: 5rem; margin-inline-start: 0; opacity: 1; }
+.dk-compact .tg__thumb {
+  left: calc(var(--tg-pad) + var(--dk-x, 0px)); inline-size: var(--dk-w, var(--w1));
+  transition: left calc(var(--dur) * .9) cubic-bezier(.6, -.2, .2, 1.3), inline-size .3s ease, background-color calc(var(--dur) * .8);
+}
+.dk-compact:has(> .tg__item:nth-of-type(2) > input:checked),
+.dk-compact:has(> .tg__item:nth-of-type(2)[aria-pressed="true"]) { --dk-x: var(--w1); --dk-w: var(--w2); }
+.dk-compact:has(> .tg__item:nth-of-type(3) > input:checked),
+.dk-compact:has(> .tg__item:nth-of-type(3)[aria-pressed="true"]) { --dk-x: calc(var(--w1) + var(--w2)); --dk-w: var(--w3); }
+.dk-compact .tg__drop { opacity: 0; }
+.dk-compact .dock__badge { right: -.3rem; }
+
+/* 03  Edge tab: a slim vertical tab flush with the right edge; the liquid thumb runs up and down */
+.dk-edge {
+  --tg-pad: 5px; --tg-d1: 32px; --tg-d2: 20px; --tint-2: var(--ink); --on-2: var(--card);
+  grid-auto-flow: row; grid-auto-columns: auto; grid-auto-rows: 3.5rem; gap: 2px;
+  padding-inline-end: 4px; border-right: 0; border-radius: 1.25rem 0 0 1.25rem;
+  box-shadow: 0 .9rem 2.1rem rgb(20 20 19 / .25);
+  animation: dk-edge-in .35s ease .1s both;
+}
+.dk-edge.is-floating { right: 0; z-index: 60; }
+@keyframes dk-edge-in { from { transform: translateX(100%); } }
+.dk-edge > .tg__item { flex-direction: column; gap: 3px; inline-size: 3.5rem; block-size: 3.5rem; padding: 0; border-radius: 1rem; font-size: .75rem; line-height: 1.2; }
+.dk-edge > .tg__item:not(:has(> input:checked), [aria-pressed="true"]):hover { background: var(--stage); }
+.dk-edge .tg__thumb {
+  left: var(--tg-pad); top: calc(var(--tg-pad) + var(--tg-i) * (3.5rem + 2px));
+  inline-size: 3.5rem; block-size: 3.5rem; border-radius: 1rem;
+  transition: top calc(var(--dur) * .9) cubic-bezier(.6, -.2, .2, 1.3), background-color calc(var(--dur) * .8);
+}
+.dk-edge .tg__drop { left: calc(var(--tg-pad) + 1.75rem); top: calc(var(--tg-pad) + 1.75rem + var(--tg-i) * (3.5rem + 2px)); }
+.dk-edge .dock__badge { top: -.4rem; right: auto; left: -.5rem; }
+
+/* 04  Dock → edge handoff: opening a panel sends the capsule off the edge and slides the edge tab in beside it */
+.dk-handoff { position: relative; display: block; inline-size: 100%; min-block-size: 15rem; padding: 0; border: 0; background: none; box-shadow: none; overflow: hidden; overflow: clip; }
+.dk-handoff > .dock:not(.dk-edge) { position: absolute; right: 1rem; bottom: 1rem; transition: transform .35s ease, opacity .35s ease; }
+.dk-handoff.is-open > .dock:not(.dk-edge) { transform: translateX(calc(100% + 1.5rem)); opacity: 0; pointer-events: none; }
+.dk-handoff > .dk-edge { position: absolute; right: 0; bottom: 1rem; visibility: hidden; transform: translateX(105%); transition: transform .35s ease, visibility 0s .35s; animation: none; }
+.dk-handoff.is-open > .dk-edge { visibility: visible; transform: none; transition: transform .35s ease .1s, visibility 0s; }
+.dk-handoff .dock__panel {
+  position: absolute; right: 4.75rem; bottom: 1rem; display: flex; flex-direction: column;
+  inline-size: min(15rem, calc(100% - 5.75rem)); block-size: calc(100% - 2rem); overflow: hidden;
+  border: 1px solid var(--line); border-radius: min(var(--card-radius, 22px), 1.375rem); background: var(--card); color: var(--ink);
+  box-shadow: 0 1.5rem 4rem -1rem rgb(20 20 19 / .4);
+  opacity: 0; transform: translateY(1.25rem) scale(.9); transform-origin: bottom right; filter: blur(10px); pointer-events: none;
+  transition: opacity .6s cubic-bezier(.3, 1.35, .4, 1), transform .6s cubic-bezier(.3, 1.35, .4, 1), filter .6s cubic-bezier(.3, 1.35, .4, 1);
+}
+.dk-handoff.is-open .dock__panel { opacity: 1; transform: none; filter: none; pointer-events: auto; }
+.dk-handoff .dock__bar { display: flex; align-items: center; gap: .5rem; padding: .6rem .6rem .6rem 1rem; background: var(--fill); color: var(--on); font-weight: 700; transition: background-color .45s, color .45s; }
+.dk-handoff[data-open="1"] .dock__bar { background: var(--ink); color: var(--card); }
+.dk-handoff .dock__bar > strong { flex: 1; }
+.dk-handoff .dock__bar > strong > span + span,
+.dk-handoff[data-open="1"] .dock__bar > strong > span:first-child { display: none; }
+.dk-handoff[data-open="1"] .dock__bar > strong > span + span { display: inline; }
+.dk-handoff .dock__bar button { display: grid; place-items: center; inline-size: 2rem; block-size: 2rem; padding: 0; border: 0; border-radius: .6rem; background: none; color: inherit; cursor: pointer; }
+.dk-handoff .dock__bar button:hover { background: rgb(127 127 127 / .2); }
+.dk-handoff .dock__bar svg { inline-size: 1.1rem; block-size: 1.1rem; }
+.dk-handoff .dock__lines { display: grid; gap: .5rem; padding: 1rem; }
+.dk-handoff .dock__lines i { display: block; block-size: .55rem; border-radius: .3rem; background: var(--stage); }
+.dk-handoff .dock__lines i:nth-child(2) { inline-size: 70%; }
+.dk-handoff .dock__lines i:nth-child(3) { inline-size: 85%; }
+
+/* 05  Message stack: new messages stacked above the dock fan out on hover */
+.dk-stack {
+  --dk-gap: 3.75rem;
+  display: block; inline-size: min(100%, 16.5rem); block-size: 4.5rem; padding: 0;
+  border: 0; background: none; box-shadow: none;
+  transition: block-size .45s cubic-bezier(.3, 1.2, .4, 1);
+}
+.dk-stack:is(:hover, :focus-within, .is-playing) { block-size: calc(2 * var(--dk-gap) + 3.25rem); }
+.dk-stack .dock__card {
+  --k: 0;
+  position: absolute; inset: auto 0 0 0; z-index: calc(10 - var(--k));
+  display: flex; align-items: center; gap: .6rem; block-size: 3.25rem; padding: 0 1rem 0 .5rem;
+  border: 1px solid color-mix(in srgb, var(--card) 16%, var(--ink)); border-radius: min(var(--radius), 1.625rem);
+  background: var(--ink); color: var(--card); box-shadow: 0 .6rem 1.5rem rgb(20 20 19 / .28);
+  font: inherit; text-align: left; cursor: pointer; transform-origin: bottom center;
+  transform: translateY(calc(var(--k) * -10px)) scale(calc(1 - var(--k) * .06));
+  opacity: calc(1 - var(--k) * .3);
+  transition: transform .6s cubic-bezier(.3, 1.35, .4, 1), opacity .6s, border-color .2s;
+  transition-delay: calc((2 - var(--k)) * 30ms);
+}
+.dk-stack .dock__card:nth-of-type(2) { --k: 1; }
+.dk-stack .dock__card:nth-of-type(3) { --k: 2; }
+.dk-stack .dock__card:first-of-type { animation: dk-flash 2.2s ease-out infinite; }
+.dk-stack:is(:hover, :focus-within, .is-playing) .dock__card { transform: translateY(calc(var(--k) * var(--dk-gap) * -1)); opacity: 1; transition-delay: calc(var(--k) * 50ms); animation: none; }
+.dk-stack .dock__card:is(:hover, :focus-visible) { border-color: var(--fill); outline: none; }
+@keyframes dk-flash {
+  from { box-shadow: 0 .6rem 1.5rem rgb(20 20 19 / .28), 0 0 0 0 color-mix(in srgb, var(--fill) 60%, transparent); }
+  to   { box-shadow: 0 .6rem 1.5rem rgb(20 20 19 / .28), 0 0 0 12px transparent; }
+}
+.dk-stack .dock__avatar { display: grid; flex: none; place-items: center; inline-size: 2.1rem; block-size: 2.1rem; border-radius: 50%; background: color-mix(in srgb, var(--card) 22%, var(--ink)); font-size: .75rem; font-weight: 700; }
+.dk-stack .dock__text { display: grid; flex: 1; min-inline-size: 0; }
+.dk-stack .dock__text strong { overflow: hidden; font-size: .8rem; text-overflow: ellipsis; white-space: nowrap; }
+.dk-stack .dock__text small { overflow: hidden; color: color-mix(in srgb, var(--card) 72%, var(--ink)); font-size: .75rem; text-overflow: ellipsis; white-space: nowrap; }
+.dk-stack time { align-self: flex-start; margin-top: .6rem; color: color-mix(in srgb, var(--card) 60%, var(--ink)); font-size: .7rem; }
+
+/* 06  Magnify dock: icons grow as the pointer passes, their neighbors follow */
+.dk-magnify { align-items: flex-end; gap: .3rem; padding: .4rem .5rem; }
+.dk-magnify .dock__btn { transform-origin: 50% 100%; transition: scale .25s cubic-bezier(.3, 1.4, .5, 1), translate .25s cubic-bezier(.3, 1.4, .5, 1), background-color .2s, color .2s; }
+.dk-magnify .dock__btn:is(:hover, :focus-visible) { scale: 1.45; translate: 0 -.4rem; color: var(--fill); background: transparent; }
+.dk-magnify .dock__btn:has(+ .dock__btn:is(:hover, :focus-visible)),
+.dk-magnify .dock__btn:is(:hover, :focus-visible) + .dock__btn { scale: 1.2; translate: 0 -.15rem; }
+
+/* 07  Label pop: each icon pops its name on a spring */
+.dk-tips .dock__tip {
+  position: absolute; bottom: calc(100% + .65rem); left: 50%; z-index: 5;
+  padding: .3rem .6rem; border-radius: .5rem; background: var(--ink); color: var(--card);
+  font-size: .75rem; font-weight: 700; white-space: nowrap; pointer-events: none;
+  opacity: 0; transform: translate(-50%, .4rem) scale(.6); transform-origin: 50% 100%;
+  transition: opacity .2s, transform .35s cubic-bezier(.3, 1.6, .5, 1);
+}
+.dk-tips .dock__tip::after { content: ""; position: absolute; top: 100%; left: 50%; margin-left: -5px; border: 5px solid transparent; border-top-color: var(--ink); }
+.dk-tips .dock__btn:is(:hover, :focus-visible) .dock__tip,
+.dk-tips.is-playing .dock__btn:first-of-type .dock__tip { opacity: 1; transform: translate(-50%, 0) scale(1); }
+.dk-tips .dock__btn:is(:hover, :focus-visible) svg { animation: dk-hop .5s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes dk-hop { 40% { translate: 0 -4px; } }
+
+/* 08  Speed dial: a round button that unfolds into a capsule of actions (click opens it on touch screens) */
+.dk-fab { flex-direction: row-reverse; gap: 0; }
+.dk-fab .dock__main { background: var(--fill); color: var(--on); }
+.dk-fab .dock__main:hover { background: var(--fill); color: var(--on); }
+.dk-fab .dock__main svg { transition: rotate .45s cubic-bezier(.5, 1.6, .4, 1); }
+.dk-fab:is(:hover, :focus-within, .is-open, .is-playing) .dock__main svg { rotate: 135deg; }
+.dk-fab .dock__btn:not(.dock__main) {
+  --k: 0;
+  inline-size: 0; margin: 0; overflow: hidden; opacity: 0; scale: .3;
+  transition: inline-size .35s var(--ease), margin .35s var(--ease), opacity .25s, scale .4s cubic-bezier(.3, 1.6, .5, 1), background-color .2s;
+}
+.dk-fab .dock__btn:nth-of-type(3) { --k: 1; }
+.dk-fab .dock__btn:nth-of-type(4) { --k: 2; }
+.dk-fab .dock__btn:nth-of-type(5) { --k: 3; }
+.dk-fab:is(:hover, :focus-within, .is-open, .is-playing) .dock__btn:not(.dock__main) {
+  inline-size: 2.75rem; margin-inline-end: .25rem; opacity: 1; scale: 1; transition-delay: calc(var(--k) * 45ms);
+}
+
+/* ==========================================================================
+   SWITCHES: base. A checkbox with role="switch" inside a label; the thumb
+   follows :checked, no script needed.
+   ========================================================================== */
+.switch {
+  --o: 0;
+  --sw-w: 3.25rem; --sw-h: 1.875rem; --sw-gap: 3px;
+  --sw-k: calc(var(--sw-h) - 2 * var(--sw-gap));
+  --sw-x: calc(var(--sw-w) - var(--sw-k) - 2 * var(--sw-gap));
+  position: relative; display: inline-flex; align-items: center; gap: .75rem;
+  color: var(--ink); font: inherit; font-weight: 600;
+  cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent;
+}
+.switch:has(> input:checked) { --o: 1; }
+.switch > input { position: absolute; inline-size: 1px; block-size: 1px; margin: 0; opacity: 0; pointer-events: none; }
+.switch:has(> input:disabled) { opacity: .5; cursor: not-allowed; }
+.switch__track {
+  position: relative; flex: none; inline-size: var(--sw-w); block-size: var(--sw-h);
+  border-radius: min(var(--radius), calc(var(--sw-h) / 2));
+  background: color-mix(in srgb, var(--ink) 22%, var(--stage));
+  transition: background-color var(--t), box-shadow var(--t);
+}
+.switch:has(> input:checked) .switch__track { background: var(--fill); }
+.switch:has(> input:focus-visible) .switch__track { outline: 2px solid var(--focus); outline-offset: 3px; }
+.switch__thumb {
+  position: absolute; top: var(--sw-gap); left: var(--sw-gap);
+  inline-size: var(--sw-k); block-size: var(--sw-k);
+  border-radius: min(var(--radius), calc(var(--sw-k) / 2));
+  background: #fff; box-shadow: 0 1px 3px rgb(0 0 0 / .3);
+  transform: translateX(calc(var(--o) * var(--sw-x)));
+  transition: transform var(--t), background-color var(--t), box-shadow var(--t);
+}
+
+/* 01  Classic: the thumb slides with a soft ease, the track fills */
+.sw-ios .switch__thumb { box-shadow: 0 2px 4px rgb(0 0 0 / .2), 0 0 0 .5px rgb(0 0 0 / .05); transition: transform calc(var(--dur) * .75) cubic-bezier(.3, .7, .4, 1), background-color var(--t); }
+
+/* 02  Squish: pressing stretches the thumb, letting go snaps it across */
+.sw-squish .switch__thumb {
+  inline-size: calc(var(--sw-k) + var(--sw-s, 0px));
+  transform: translateX(calc(var(--o) * (var(--sw-x) - var(--sw-s, 0px))));
+  transition: transform var(--t), inline-size calc(var(--dur) * .45) var(--ease), background-color var(--t);
+}
+.sw-squish:active { --sw-s: .55rem; }
+
+/* 03  Liquid: a drop trails the thumb and melts into it (needs the #amo-goo-sm SVG filter) */
+.sw-liquid .switch__goo { position: absolute; inset: 0; border-radius: inherit; filter: url(#amo-goo-sm); }
+.sw-liquid .switch__thumb { transition: transform calc(var(--dur) * .8) cubic-bezier(.6, -.25, .2, 1.3); }
+.sw-liquid .switch__drop {
+  position: absolute; top: 50%; left: calc(var(--sw-gap) + var(--sw-k) / 2);
+  inline-size: calc(var(--sw-k) * .55); block-size: calc(var(--sw-k) * .55); margin: calc(var(--sw-k) * -.275);
+  border-radius: 50%; background: #fff;
+  transform: translateX(calc(var(--o) * var(--sw-x)));
+  transition: transform calc(var(--dur) * 1.45) cubic-bezier(.7, 0, .3, 1) calc(var(--dur) * .08);
+}
+
+/* 04  Bounce: the thumb springs past its stop and bounces back */
+.sw-bounce .switch__thumb { transition: transform calc(var(--dur) * 1.2) cubic-bezier(.5, 1.9, .4, .75), background-color var(--t); }
+.sw-bounce .switch__track { transition: background-color var(--t), scale .2s ease; }
+.sw-bounce:active .switch__track { scale: .93; }
+
+/* 05  Day / night: the sun rolls over and becomes the moon under the stars */
+.sw-daynight { --sw-w: 4rem; --sw-h: 2.125rem; }
+.sw-daynight .switch__track { overflow: hidden; background: linear-gradient(180deg, #74bdf0, #bfe4fb); }
+.sw-daynight:has(> input:checked) .switch__track { background: #1c2340; }
+.sw-daynight .switch__track::before {
+  content: ""; position: absolute; inset: 0;
+  background:
+    radial-gradient(1.5px 1.5px at 18% 30%, #fff 50%, transparent 60%),
+    radial-gradient(1px 1px at 32% 68%, #fff 50%, transparent 60%),
+    radial-gradient(1.5px 1.5px at 44% 38%, #fff 50%, transparent 60%),
+    linear-gradient(180deg, #161c36, #36437a);
+  opacity: var(--o); transition: opacity var(--t);
+}
+.sw-daynight .switch__thumb { z-index: 1; background: #ffd34d; box-shadow: 0 0 0 .3rem rgb(255 211 77 / .3); transform: translateX(calc(var(--o) * var(--sw-x))) rotate(calc(var(--o) * 270deg)); }
+.sw-daynight:has(> input:checked) .switch__thumb {
+  background: radial-gradient(circle at 30% 34%, #c3c8dc 0 .14rem, transparent .15rem), radial-gradient(circle at 64% 64%, #c3c8dc 0 .2rem, transparent .21rem), #e9ecf5;
+  box-shadow: 0 0 0 .3rem rgb(233 236 245 / .12);
+}
+
+/* 06  Cross → check: the mark on the thumb redraws itself */
+.sw-check .switch__thumb { color: color-mix(in srgb, var(--ink) 55%, transparent); }
+.sw-check:has(> input:checked) .switch__thumb { color: var(--fill); }
+.sw-check .switch__thumb::before,
+.sw-check .switch__thumb::after {
+  content: ""; position: absolute; top: 25%; left: 50%;
+  inline-size: 2px; block-size: 50%; margin-left: -1px; border-radius: 2px; background: currentColor;
+  transition: transform var(--t), block-size var(--t);
+}
+.sw-check .switch__thumb::before { transform: rotate(45deg); }
+.sw-check .switch__thumb::after { transform: rotate(-45deg); }
+.sw-check:has(> input:checked) .switch__thumb::before { block-size: 25%; transform: translate(-.22rem, .3rem) rotate(-45deg); }
+.sw-check:has(> input:checked) .switch__thumb::after { transform: translate(.15rem, -.05rem) rotate(45deg); }
+
+/* 07  Neon: a dark tube that lights up */
+.sw-neon { --sw-glow: color-mix(in srgb, var(--fill) 55%, #fff); }
+.sw-neon .switch__track { background: #121110; box-shadow: inset 0 0 0 1px #34302d; }
+.sw-neon .switch__thumb { background: #4a4541; box-shadow: none; }
+.sw-neon:has(> input:checked) .switch__track {
+  background: #121110;
+  box-shadow: inset 0 0 0 1px var(--sw-glow), 0 0 .8rem color-mix(in srgb, var(--sw-glow) 50%, transparent), inset 0 0 .6rem color-mix(in srgb, var(--sw-glow) 35%, transparent);
+}
+.sw-neon:has(> input:checked) .switch__thumb { background: var(--sw-glow); box-shadow: 0 0 .5rem var(--sw-glow), 0 0 1.2rem var(--sw-glow); }
+
+/* 08  Roll: the thumb rolls across like a wheel */
+.sw-roll .switch__thumb { transform: translateX(calc(var(--o) * var(--sw-x))) rotate(calc(var(--o) * 360deg)); }
+.sw-roll .switch__thumb::after { content: ""; position: absolute; top: 16%; left: 50%; inline-size: 2px; block-size: 30%; margin-left: -1px; border-radius: 2px; background: var(--fill); }
+
+/* 09  Ripple: a ring bursts from the thumb on every change */
+.sw-ripple { --ring: color-mix(in srgb, var(--ink) 40%, transparent); }
+.sw-ripple:has(> input:checked) { --ring: var(--fill); }
+.sw-ripple .switch__thumb::after { content: ""; position: absolute; inset: 0; border-radius: inherit; opacity: 0; animation: sw-ring-a calc(var(--dur) * 1.3) ease-out; }
+.sw-ripple:has(> input:checked) .switch__thumb::after { animation-name: sw-ring-b; }
+@keyframes sw-ring-a { from { opacity: .8; box-shadow: 0 0 0 0 var(--ring); } to { opacity: 0; box-shadow: 0 0 0 .75rem var(--ring); } }
+@keyframes sw-ring-b { from { opacity: .8; box-shadow: 0 0 0 0 var(--ring); } to { opacity: 0; box-shadow: 0 0 0 .75rem var(--ring); } }
+
+/* 10  Line: a thin track and a large thumb with a hover halo */
+.sw-line { --sw-w: 2.5rem; --sw-h: .875rem; --sw-gap: -.3125rem; }
+.sw-line .switch__track { margin-inline: .3125rem; background: color-mix(in srgb, var(--ink) 25%, transparent); }
+.sw-line:has(> input:checked) .switch__track { background: color-mix(in srgb, var(--fill) 45%, transparent); }
+.sw-line .switch__thumb { color: var(--ink); box-shadow: 0 1px 4px rgb(0 0 0 / .35); }
+.sw-line:has(> input:checked) .switch__thumb { color: var(--fill); background: var(--fill); }
+.sw-line .switch__thumb::before { content: ""; position: absolute; inset: -.6rem; border-radius: 50%; background: currentColor; opacity: 0; scale: .5; transition: opacity .2s, scale .2s; }
+.sw-line:hover .switch__thumb::before { opacity: .12; scale: 1; }
+
+/* 11  On / off text: the words inside the track trade places */
+.sw-text { --sw-w: 4.25rem; }
+.sw-text .switch__track > span:not(.switch__thumb) {
+  position: absolute; top: 0; bottom: 0; display: grid; place-items: center;
+  inline-size: calc(100% - var(--sw-k) - var(--sw-gap));
+  font-size: .6875rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase;
+  transition: opacity var(--t), transform var(--t);
+}
+.sw-text .switch__on { left: 0; color: var(--on); opacity: var(--o); transform: translateX(calc((1 - var(--o)) * -.5rem)); }
+.sw-text .switch__off { right: 0; color: var(--ink-2); opacity: calc(1 - var(--o)); transform: translateX(calc(var(--o) * .5rem)); }
+
+/* 12  Radial: the fill grows as a circle from the thumb */
+.sw-radial .switch__track,
+.sw-radial:has(> input:checked) .switch__track { overflow: hidden; background: color-mix(in srgb, var(--ink) 22%, var(--stage)); }
+.sw-radial .switch__track::before {
+  content: ""; position: absolute; inset: 0; background: var(--fill);
+  clip-path: circle(calc(var(--o) * 150%) at calc(var(--sw-gap) + var(--sw-k) / 2) 50%);
+  transition: clip-path calc(var(--dur) * 1.2) var(--ease);
+}
+.sw-radial .switch__thumb { z-index: 1; }
+
+/* ==========================================================================
    MOTION PREFERENCES: fills still change, they just apply instantly
    ========================================================================== */
 @media (prefers-reduced-motion: reduce) {
@@ -1323,7 +1823,10 @@
   .nav-link, .nav-link *, .nav-link::before, .nav-link::after, .nv-group__indicator,
   .badge, .badge *, .badge::before, .badge::after,
   .list-item, .list-item *, .list-item::before, .list-item::after,
-  .cd-neighbors .mini {
+  .cd-neighbors .mini,
+  .tg, .tg *, .tg *::before, .tg *::after,
+  .dock, .dock *, .dock *::before, .dock *::after,
+  .switch, .switch *, .switch *::before, .switch *::after {
     transition-duration: .01ms !important;
     transition-delay: 0s !important;
     animation: none !important;

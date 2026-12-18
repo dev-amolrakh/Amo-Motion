@@ -10,3 +10,6 @@ The interactive demo is the authoritative visual catalogue. The current release 
 - Navigation: underline, pill, arrow, color, weight, dot, slide, chevron, double underline, spacing, top bar, and grouped active indicator.
 - Badges: invert, pop, shake, ring, remove icon, gradient, glow, slide, bounce, flip, jiggle, and ping.
 - Lists: background slide, indent, border accent, arrow reveal, scale/shadow, checkbox highlight, lift, and text/icon color.
+- Toggle groups: sliding pill, spring, liquid goo, elastic stretch, underline, ghost ring, breathing glow, gradient, bloom, flip label, neon, and vertical stack.
+- Switches: classic, squish, liquid, bounce, day/night, cross to check, neon tube, roll, ripple ring, line, on/off text, and radial fill.
+- Docks: liquid capsule, compact dock, edge tab, dock-to-edge handoff, message stack, magnify, label pop, and speed dial.

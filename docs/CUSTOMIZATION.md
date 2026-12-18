@@ -1,6 +1,6 @@
 # Customization
 
-Amo is designed around CSS custom properties. You can override the variables globally or on an individual component.
+Amo Motion is designed around CSS custom properties. You can override the variables globally or on an individual component.
 
 ```css
 :root {
@@ -26,3 +26,5 @@ Per-component overrides work too:
 ```
 
 Use the demo's controls to explore the effect of duration, radius, and color changes before copying an effect into your project.
+
+Toggle groups and docks read two more sets: `--tint-1` ... `--tint-5` (thumb color per option) and `--on-1` ... `--on-5` (text on the thumb). Switches are sized with `--sw-w`, `--sw-h` and `--sw-gap`; toggle groups with `--tg-h`, `--tg-pad` and `--tg-min`.
