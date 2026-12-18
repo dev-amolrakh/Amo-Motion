@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#120c2e" />
+    <title>Amo Motion: Liquid Glass app deck</title>
+    <meta name="description" content="A phone app built from Amo Motion's Liquid Glass components: collapsing large title, droplet tab bar that minimizes on scroll, bottom sheet with detents, menus, alerts and toasts." />
+    <link rel="stylesheet" href="lib/amo-glass.css" />
+    <link rel="stylesheet" href="lib/glass-demo.css" />
+    <style>
+      /* ---------------------------------------------------------- page around the phone */
+      html, body { block-size: 100%; }
+      body.deck-app {
+        margin: 0;
+        overflow: hidden;
+        background: #120c2e;
+        color: #fff;
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+      }
+      .deck-bg { position: fixed; inset: 0; overflow: hidden; background: radial-gradient(120% 90% at 10% 0%, #3b1d8f 0%, transparent 55%), radial-gradient(90% 80% at 100% 100%, #0f6c8c 0%, transparent 60%), #120c2e; }
+      .deck-layout {
+        position: relative;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        place-items: center;
+        block-size: 100dvh;
+      }
+      .deck-side { display: none; }
+      @media (min-width: 980px) {
+        .deck-layout { grid-template-columns: minmax(280px, 380px) auto; gap: clamp(32px, 6vw, 96px); justify-content: center; }
+        .deck-side { display: grid; gap: 18px; align-content: center; max-inline-size: 380px; }
+      }
+      .deck-side h1 { margin: 0; font-size: 2.6rem; line-height: 1; letter-spacing: -0.045em; }
+      .deck-side p { margin: 0; color: rgb(255 255 255 / 0.75); line-height: 1.55; }
+      .deck-side ul { margin: 0; padding-inline-start: 1.1em; color: rgb(255 255 255 / 0.75); line-height: 1.7; }
+      .deck-side .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+      .deck-side .row > label { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: rgb(255 255 255 / 0.6); }
+
+      /* ---------------------------------------------------------- the phone */
+      .phone {
+        position: relative;
+        inline-size: 100vw;
+        block-size: 100dvh;
+        overflow: hidden;
+        background: #000;
+        contain: layout paint; /* fixed-position glass inside becomes relative to the phone */
+      }
+      @media (min-width: 520px) and (min-height: 700px) {
+        .phone {
+          inline-size: 390px;
+          block-size: min(844px, calc(100dvh - 48px));
+          border-radius: 54px;
+          box-shadow: 0 0 0 11px #0b0b10, 0 0 0 12px #2c2c36, 0 40px 120px rgb(0 0 0 / 0.6);
+        }
+        .phone__status { display: flex; }
+      }
+      .screen {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        background: var(--app-bg);
+        color: var(--app-ink);
+        --app-bg: #f4f2fb;
+        --app-ink: #15131f;
+        --app-ink-2: #5e5a70;
+        --amo-glass-edge: var(--app-bg);
+        transition: border-radius 0.3s;
+      }
+      [data-glass-theme="dark"] .screen { --app-bg: #07060c; --app-ink: #f4f3fa; --app-ink-2: #a19db3; }
+      @media (prefers-color-scheme: dark) { html:not([data-glass-theme="light"]) .screen { --app-bg: #07060c; --app-ink: #f4f3fa; --app-ink-2: #a19db3; } }
+      .screen__scroll {
+        position: absolute;
+        inset: 0;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+      }
+      .screen__scroll::-webkit-scrollbar { display: none; }
+      .phone__status {
+        display: none;
+        position: absolute;
+        z-index: 60;
+        inset: 0 0 auto;
+        block-size: 50px;
+        padding: 0 30px;
+        align-items: center;
+        justify-content: space-between;
+        font-weight: 650;
+        font-size: 0.95rem;
+        color: var(--app-ink);
+        pointer-events: none;
+      }
+      .phone__status span:last-child { display: flex; gap: 6px; align-items: center; }
+      .phone__status svg { inline-size: 17px; block-size: 17px; }
+      .phone__battery { inline-size: 25px; block-size: 12px; border: 1.5px solid currentColor; border-radius: 4px; padding: 1.5px; opacity: 0.9; }
+      .phone__battery::before { content: ""; display: block; block-size: 100%; inline-size: 78%; border-radius: 1.5px; background: currentColor; }
+      /* the glass bars live inside the phone, not the browser window */
+      .phone .glass-tabbar, .phone .glass-fab { position: absolute; }
+      .phone .glass-titlebar { padding-block-start: calc(max(8px, env(safe-area-inset-top)) + 4px); }
+      @media (min-width: 520px) and (min-height: 700px) {
+        .phone .glass-titlebar { padding-block-start: 50px; }
+        .phone .glass-tabbar { bottom: 22px; }
+      }
+      .phone .glass-fab { --glass-fab-offset: 86px; }
+
+      /* ---------------------------------------------------------- app content */
+      .app-pad { padding: 0 18px; }
+      .app-section { margin-block: 26px 12px; display: flex; align-items: baseline; justify-content: space-between; }
+      .app-section h2 { margin: 0; font-size: 1.3rem; letter-spacing: -0.025em; }
+      .app-section a { color: var(--amo-glass-accent); font-weight: 600; text-decoration: none; font-size: 0.95rem; }
+      .chips { display: flex; gap: 8px; overflow-x: auto; padding: 4px 18px 6px; margin: 12px 0 0; scrollbar-width: none; }
+      .chips::-webkit-scrollbar { display: none; }
+      .hero-card {
+        position: relative;
+        block-size: 420px;
+        margin: 14px 18px 0;
+        border-radius: 34px;
+        overflow: hidden;
+        isolation: isolate;
+      }
+      .hero-card__glass {
+        position: absolute;
+        inset: auto 12px 12px;
+        padding: 16px 18px;
+        border-radius: 24px;
+        --amo-glass-radius: 24px;
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-items: center;
+        gap: 4px 12px;
+        color: #fff;
+      }
+      .hero-card__glass h3 { margin: 0; font-size: 1.35rem; letter-spacing: -0.03em; }
+      .hero-card__glass p { margin: 0; grid-column: 1; font-size: 0.9rem; opacity: 0.85; }
+      .hero-card__glass .glass-btn { grid-row: 1 / span 2; grid-column: 2; }
+      .hero-card__top { position: absolute; inset: 12px 12px auto; display: flex; justify-content: space-between; }
+      .rail { display: grid; grid-auto-flow: column; grid-auto-columns: 62%; gap: 12px; overflow-x: auto; padding: 0 18px 4px; scroll-snap-type: x mandatory; scrollbar-width: none; }
+      .rail::-webkit-scrollbar { display: none; }
+      .rail > * { scroll-snap-align: start; }
+      .album { position: relative; aspect-ratio: 4 / 5; border-radius: 26px; overflow: hidden; }
+      .album__tag { position: absolute; left: 10px; bottom: 10px; padding: 7px 12px; border-radius: 999px; --amo-glass-radius: 999px; font-weight: 650; font-size: 0.85rem; color: #fff; }
+      .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; margin: 0 2px; }
+      .grid3 > * { aspect-ratio: 1; border-radius: 4px; overflow: hidden; }
+      .app-widgets { padding: 0 18px; }
+      .end-space { block-size: 160px; }
+
+      /* ---------------------------------------------------------- CSS-painted "photos" (no image files) */
+      .ph { position: relative; inline-size: 100%; block-size: 100%; display: block; overflow: hidden; }
+      .ph::before, .ph::after { content: ""; position: absolute; }
+      .ph--sunset { background: linear-gradient(#ff6a88 0%, #ff9a5a 42%, #ffd36e 62%, #5b3a8c 63%, #2a1950 100%); }
+      .ph--sunset::before { inset: 30% auto auto 50%; inline-size: 34%; aspect-ratio: 1; translate: -50% 0; border-radius: 50%; background: radial-gradient(#fff6c8, #ffd36e 60%, transparent 62%); }
+      .ph--sunset::after { inset: 52% 0 0; background: linear-gradient(160deg, transparent 40%, #24123f 41%), linear-gradient(200deg, transparent 52%, #351a5c 53%); }
+      .ph--sea { background: linear-gradient(#7fd3ff 0%, #c6ecff 45%, #1aa2d8 46%, #0a4f8a 100%); }
+      .ph--sea::before { inset: 18% auto auto 18%; inline-size: 18%; aspect-ratio: 1; border-radius: 50%; background: #fffbe0; box-shadow: 0 0 40px 10px rgb(255 251 224 / 0.8); }
+      .ph--sea::after { inset: 46% -10% 0; background: repeating-linear-gradient(170deg, transparent 0 14px, rgb(255 255 255 / 0.25) 15px 16px); }
+      .ph--forest { background: linear-gradient(#bdf5c8, #5fc98a 40%, #1f6b4e 100%); }
+      .ph--forest::before { inset: auto -10% 0; block-size: 70%; background: conic-gradient(from 150deg at 20% 0, transparent 0 60deg, #134a35 60deg 120deg, transparent 120deg), conic-gradient(from 150deg at 55% 10%, transparent 0 60deg, #0e3b2a 60deg 120deg, transparent 120deg), conic-gradient(from 150deg at 85% 5%, transparent 0 60deg, #175c40 60deg 120deg, transparent 120deg); }
+      .ph--city { background: linear-gradient(#1b1446, #6d2b8f 55%, #ff7a59 100%); }
+      .ph--city::before { inset: auto 0 0; block-size: 62%; background: linear-gradient(90deg, #120c2e 0 9%, transparent 9% 12%, #1d1250 12% 24%, transparent 24% 27%, #120c2e 27% 33%, transparent 33% 36%, #2a1863 36% 52%, transparent 52% 55%, #120c2e 55% 64%, transparent 64% 67%, #1d1250 67% 82%, transparent 82% 85%, #120c2e 85%); -webkit-mask: linear-gradient(transparent 0 0) , linear-gradient(#000, #000); mask: linear-gradient(#000, #000); clip-path: polygon(0 30%, 9% 30%, 9% 10%, 24% 10%, 24% 40%, 33% 40%, 33% 0, 52% 0, 52% 25%, 64% 25%, 64% 15%, 82% 15%, 82% 35%, 100% 35%, 100% 100%, 0 100%); }
+      .ph--city::after { inset: auto 0 0; block-size: 62%; background: radial-gradient(circle, #ffd36e 1.2px, transparent 1.6px) 0 0 / 11px 13px; clip-path: inherit; opacity: 0.7; clip-path: polygon(0 34%, 9% 34%, 9% 14%, 24% 14%, 24% 44%, 33% 44%, 33% 4%, 52% 4%, 52% 29%, 64% 29%, 64% 19%, 82% 19%, 82% 39%, 100% 39%, 100% 100%, 0 100%); }
+      .ph--aurora { background: radial-gradient(60% 40% at 30% 30%, #3cf2b0 0%, transparent 70%), radial-gradient(50% 40% at 75% 20%, #9a6bff 0%, transparent 70%), linear-gradient(#071a2c, #0c2f4a 70%, #e5f4ff 71%, #9cc6e4 100%); }
+      .ph--aurora::before { inset: 0; background: radial-gradient(circle, #fff 0.8px, transparent 1.2px) 0 0 / 17px 19px; opacity: 0.5; -webkit-mask: linear-gradient(#000 60%, transparent 70%); mask: linear-gradient(#000 60%, transparent 70%); }
+      .ph--desert { background: linear-gradient(#ffcf8a, #ffb36b 50%, #e0773f 51%, #b5532c 100%); }
+      .ph--desert::before { inset: 44% -20% 0 -20%; border-radius: 50% 50% 0 0; background: #c9622f; }
+      .ph--desert::after { inset: 18% auto auto 66%; inline-size: 14%; aspect-ratio: 1; border-radius: 50%; background: #fff2d6; }
+      .ph--bloom { background: radial-gradient(circle at 50% 55%, #ffe36e 0 9%, transparent 10%), conic-gradient(from 0deg at 50% 55%, #ff5c8a, #ff9ac0, #ff5c8a, #ff9ac0, #ff5c8a, #ff9ac0, #ff5c8a, #ff9ac0, #ff5c8a); }
+      .ph--bloom::before { inset: 0; background: radial-gradient(circle at 50% 55%, transparent 34%, #2e7d4f 35%); }
+      .ph--ice { background: linear-gradient(135deg, #e0f7ff, #8ed3f7 45%, #3c8fd9); }
+      .ph--ice::before { inset: 20% 10% auto; block-size: 60%; background: linear-gradient(120deg, transparent 30%, rgb(255 255 255 / 0.7) 31% 34%, transparent 35% 58%, rgb(255 255 255 / 0.5) 59% 60%, transparent 61%); }
+      .ph--neon { background: radial-gradient(circle at 30% 40%, #ff2ea6 0 12%, transparent 40%), radial-gradient(circle at 70% 60%, #00e1ff 0 12%, transparent 42%), #10061f; }
+      .ph--lake { background: linear-gradient(#a0c4ff, #e7f0ff 40%, #5c7cba 41%, #2c3f73 100%); }
+      .ph--lake::before { inset: 26% 0 auto; block-size: 15%; background: linear-gradient(170deg, transparent 50%, #3d5a99 51%), linear-gradient(190deg, transparent 45%, #4a68a6 46%); }
+    </style>
+  </head>
+  <body class="deck-app">
+    <script src="lib/icons.js"></script>
+    <a class="skip" href="#app-main">Skip to the app</a>
+    <div class="deck-bg" aria-hidden="true">
+      <span class="blob" style="--c:#ff4fa0;--d:520px;left:-120px;top:10%;--x1:140px;--y1:60px"></span>
+      <span class="blob" style="--c:#3ec6ff;--d:560px;right:-160px;bottom:-80px;--t:19s;--x1:-120px;--y1:-90px"></span>
+    </div>
+
+    <div class="deck-layout">
+      <aside class="deck-side" aria-label="About this demo" data-glass-theme="dark">
+        <a class="glass-btn amo-glass gl-pill gl-sm" href="glass.html" style="justify-self:start;color:#fff"><svg class="i"><use href="#i-back" /></svg>Components</a>
+        <h1>App deck</h1>
+        <p>A phone app built only from Liquid Glass components. On a phone it fills the screen; here it sits in a frame. Everything is touch, mouse and keyboard driven.</p>
+        <ul>
+          <li>Scroll: the large title folds into the bar, the tab bar shrinks and the search button merges with it</li>
+          <li>Drag across the tab bar or the segmented control</li>
+          <li>Open the album sheet and drag it between detents</li>
+          <li>Long-press or right-click a photo</li>
+        </ul>
+        <div class="row">
+          <label id="deck-theme-l">Theme</label>
+          <div class="glass-seg amo-glass gl-sm" role="radiogroup" aria-labelledby="deck-theme-l" style="color:#fff">
+            <span class="glass-seg__droplet amo-glass" aria-hidden="true"></span>
+            <label class="glass-seg__item"><input type="radio" name="deck-theme" value="auto" checked /><span>Auto</span></label>
+            <label class="glass-seg__item"><input type="radio" name="deck-theme" value="light" /><span>Light</span></label>
+            <label class="glass-seg__item"><input type="radio" name="deck-theme" value="dark" /><span>Dark</span></label>
+          </div>
+        </div>
+        <div class="row">
+          <a class="glass-btn amo-glass gl-pill gl-sm" href="website-deck.html" style="color:#fff">Website deck<svg class="i"><use href="#i-chevron" /></svg></a>
+        </div>
+      </aside>
+
+      <div class="phone" id="phone">
+        <div class="phone__status" aria-hidden="true"><span>9:41</span><span><svg class="i"><use href="#i-wifi" /></svg><span class="phone__battery"></span></span></div>
+
+        <div class="screen" id="screen" data-glass-sheet-bg>
+          <main class="screen__scroll" id="app-main" tabindex="-1" aria-label="Wander, photo library">
+            <header class="glass-titlebar" data-glass-largetitle="52" data-glass-scroller="#app-main">
+              <div class="glass-titlebar__start">
+                <button class="glass-btn amo-glass gl-icon" type="button" aria-label="Albums" data-glass-menu="app-albums-menu"><svg class="i"><use href="#i-layers" /></svg></button>
+              </div>
+              <div class="glass-titlebar__title" aria-hidden="true">Library</div>
+              <div class="glass-titlebar__end">
+                <button class="glass-btn amo-glass gl-icon" type="button" aria-label="Select photos" id="app-select"><svg class="i"><use href="#i-check" /></svg></button>
+                <button class="glass-btn amo-glass gl-icon" type="button" aria-label="More" data-glass-menu="app-more-menu"><svg class="i"><use href="#i-more" /></svg></button>
+              </div>
+            </header>
+            <h1 class="glass-largetitle">Library</h1>
+
+            <div class="app-pad">
+              <div class="glass-seg amo-glass" role="radiogroup" aria-label="Group photos by" style="display:flex">
+                <span class="glass-seg__droplet amo-glass" aria-hidden="true"></span>
+                <label class="glass-seg__item" style="flex:1"><input type="radio" name="app-range" value="years" /><span>Years</span></label>
+                <label class="glass-seg__item" style="flex:1"><input type="radio" name="app-range" value="months" checked /><span>Months</span></label>
+                <label class="glass-seg__item" style="flex:1"><input type="radio" name="app-range" value="days" /><span>Days</span></label>
+                <label class="glass-seg__item" style="flex:1"><input type="radio" name="app-range" value="all" /><span>All</span></label>
+              </div>
+            </div>
+            <div class="chips" role="group" aria-label="Filters">
+              <button class="glass-chip amo-glass" type="button" aria-pressed="true"><svg class="i"><use href="#i-heart" /></svg>Favourites</button>
+              <button class="glass-chip amo-glass" type="button" aria-pressed="false"><svg class="i"><use href="#i-video" /></svg>Videos</button>
+              <button class="glass-chip amo-glass" type="button" aria-pressed="false"><svg class="i"><use href="#i-map" /></svg>Places</button>
+              <button class="glass-chip amo-glass" type="button" aria-pressed="false"><svg class="i"><use href="#i-user" /></svg>People</button>
+              <button class="glass-chip amo-glass" type="button" aria-pressed="false"><svg class="i"><use href="#i-camera" /></svg>Selfies</button>
+            </div>
+
+            <article class="hero-card" aria-labelledby="hero-title" data-glass-contextmenu="app-photo-menu">
+              <span class="ph ph--sunset" role="img" aria-label="Sunset over purple hills"></span>
+              <div class="hero-card__top">
+                <span class="glass-chip amo-glass gl-tag" style="color:#fff"><svg class="i"><use href="#i-sparkle" /></svg>Memory</span>
+                <button class="glass-btn amo-glass gl-icon gl-sm" type="button" aria-label="Favourite" aria-pressed="false" data-app-fav style="color:#fff"><svg class="i"><use href="#i-heart" /></svg></button>
+              </div>
+              <div class="hero-card__glass amo-glass">
+                <h3 id="hero-title">Golden hour, Sintra</h3>
+                <p>48 photos &middot; 3 videos</p>
+                <button class="glass-btn amo-glass gl-filled gl-icon" type="button" aria-label="Play memory" data-glass-open="app-album-sheet"><svg class="i"><use href="#i-play" /></svg></button>
+              </div>
+            </article>
+
+            <div class="app-pad app-section"><h2>Albums</h2><a href="#" data-glass-open="app-album-sheet">See all</a></div>
+            <div class="rail" role="list" aria-label="Albums">
+              <div class="album" role="listitem"><span class="ph ph--sea" role="img" aria-label="Sea and sun"></span><span class="album__tag amo-glass gl-dark">Coast</span></div>
+              <div class="album" role="listitem"><span class="ph ph--aurora" role="img" aria-label="Northern lights"></span><span class="album__tag amo-glass gl-dark">Nights</span></div>
+              <div class="album" role="listitem"><span class="ph ph--forest" role="img" aria-label="Pine forest"></span><span class="album__tag amo-glass gl-dark">Hikes</span></div>
+              <div class="album" role="listitem"><span class="ph ph--city" role="img" aria-label="City at dusk"></span><span class="album__tag amo-glass gl-dark">Cities</span></div>
+            </div>
+
+            <div class="app-pad app-section"><h2>Today</h2></div>
+            <div class="app-widgets glass-widgets">
+              <div class="glass-widget amo-glass gl-md" data-glass-adaptive>
+                <span class="glass-widget__label">On this day</span><span style="font-weight:700;font-size:1.15rem">2 years ago in Lisbon</span>
+                <span class="glass-widget__meta">27 photos &middot; tap to relive</span>
+              </div>
+              <div class="glass-widget amo-glass" data-glass-adaptive>
+                <span class="glass-widget__label">Storage</span><div class="glass-ring" style="--p:.64;--ring:#0a84ff" role="img" aria-label="64 percent used"></div>
+                <span class="glass-widget__meta">64% used</span>
+              </div>
+              <div class="glass-widget amo-glass" data-glass-adaptive>
+                <span class="glass-widget__label">Shared</span><span class="glass-widget__big">12</span>
+                <span class="glass-widget__meta">new from Ana</span>
+              </div>
+            </div>
+
+            <div class="app-pad app-section"><h2>Recents</h2><a href="#" id="app-recents-all">Select</a></div>
+            <div class="grid3" role="list" aria-label="Recent photos" data-glass-contextmenu="app-photo-menu">
+              <span role="listitem"><span class="ph ph--desert" role="img" aria-label="Desert dunes"></span></span>
+              <span role="listitem"><span class="ph ph--bloom" role="img" aria-label="Pink flower"></span></span>
+              <span role="listitem"><span class="ph ph--ice" role="img" aria-label="Glacier ice"></span></span>
+              <span role="listitem"><span class="ph ph--neon" role="img" aria-label="Neon lights"></span></span>
+              <span role="listitem"><span class="ph ph--lake" role="img" aria-label="Mountain lake"></span></span>
+              <span role="listitem"><span class="ph ph--sea" role="img" aria-label="Beach"></span></span>
+              <span role="listitem"><span class="ph ph--aurora" role="img" aria-label="Aurora"></span></span>
+              <span role="listitem"><span class="ph ph--sunset" role="img" aria-label="Sunset"></span></span>
+              <span role="listitem"><span class="ph ph--forest" role="img" aria-label="Forest"></span></span>
+              <span role="listitem"><span class="ph ph--city" role="img" aria-label="Skyline"></span></span>
+              <span role="listitem"><span class="ph ph--bloom" role="img" aria-label="Garden"></span></span>
+              <span role="listitem"><span class="ph ph--desert" role="img" aria-label="Canyon"></span></span>
+            </div>
+            <div class="end-space"></div>
+          </main>
+
+          <button class="glass-fab amo-glass" type="button" data-glass-fab-scroll data-glass-scroller="#app-main" id="app-new"><svg class="i"><use href="#i-plus" /></svg><span class="glass-fab__label">New album</span></button>
+
+          <nav class="glass-tabbar glass-merge" data-glass-minimize data-glass-scroller="#app-main" aria-label="Main">
+            <div class="glass-tabbar__bar amo-glass" role="tablist" aria-label="Sections">
+              <span class="glass-tabbar__droplet amo-glass" aria-hidden="true"></span>
+              <button class="glass-tabbar__tab" role="tab" aria-selected="true" type="button"><svg class="i"><use href="#i-photo" /></svg><span>Library</span></button>
+              <button class="glass-tabbar__tab" role="tab" aria-selected="false" type="button"><svg class="i"><use href="#i-star" /></svg><span>For you</span></button>
+              <button class="glass-tabbar__tab" role="tab" aria-selected="false" type="button"><svg class="i"><use href="#i-folder" /></svg><span>Albums</span></button>
+              <button class="glass-tabbar__tab" role="tab" aria-selected="false" type="button"><svg class="i"><use href="#i-share" /></svg><span>Shared</span></button>
+            </div>
+            <button class="glass-tabbar__accessory amo-glass" type="button" aria-label="Search" id="app-search"><svg class="i"><use href="#i-search" /></svg></button>
+          </nav>
+        </div>
+      </div>
+    </div>
+
+    <!-- Menus (portalled to <body> by the engine) -->
+    <div class="glass-menu amo-glass gl-thick" id="app-more-menu" role="menu" aria-label="More" hidden>
+      <button class="glass-menu__item" role="menuitemcheckbox" aria-checked="true" type="button">Show captions</button>
+      <button class="glass-menu__item" role="menuitemcheckbox" aria-checked="false" type="button">Hide screenshots</button>
+      <hr class="glass-menu__sep" />
+      <button class="glass-menu__item" role="menuitem" type="button" data-glass-open="app-album-sheet">Album info<svg class="i"><use href="#i-note" /></svg></button>
+      <button class="glass-menu__item" role="menuitem" type="button" data-app-action="slideshow">Slideshow<svg class="i"><use href="#i-play" /></svg></button>
+    </div>
+    <div class="glass-menu amo-glass gl-thick" id="app-albums-menu" role="menu" aria-label="Albums" hidden>
+      <button class="glass-menu__item" role="menuitem" type="button">Coast</button>
+      <button class="glass-menu__item" role="menuitem" type="button">Nights</button>
+      <button class="glass-menu__item" role="menuitem" type="button">Hikes</button>
+      <button class="glass-menu__item" role="menuitem" type="button">Cities</button>
+    </div>
+    <div class="glass-menu amo-glass gl-thick" id="app-photo-menu" role="menu" aria-label="Photo" hidden>
+      <button class="glass-menu__item" role="menuitem" type="button" data-app-action="copy">Copy<svg class="i"><use href="#i-copy" /></svg></button>
+      <button class="glass-menu__item" role="menuitem" type="button" data-app-action="share">Share<svg class="i"><use href="#i-share" /></svg></button>
+      <button class="glass-menu__item" role="menuitem" type="button" data-app-action="fav">Favourite<svg class="i"><use href="#i-heart" /></svg></button>
+      <hr class="glass-menu__sep" />
+      <button class="glass-menu__item gl-danger" role="menuitem" type="button" data-glass-open="app-delete">Delete<svg class="i"><use href="#i-trash" /></svg></button>
+    </div>
+
+    <!-- Album sheet: scales the app back as it rises -->
+    <dialog class="glass-sheet amo-glass gl-thick" id="app-album-sheet" aria-labelledby="app-sheet-title" data-glass-detents="0.3 0.55 0.92" data-glass-detent="0.55" data-glass-sheet-bg="#screen">
+      <button class="glass-sheet__handle" type="button" aria-label="Sheet height"></button>
+      <div class="glass-sheet__header"><h2 id="app-sheet-title">Golden hour, Sintra</h2><button class="glass-btn amo-glass gl-icon gl-sm" type="button" data-glass-close aria-label="Close"><svg class="i"><use href="#i-close" /></svg></button></div>
+      <div class="glass-sheet__body" style="display:grid;gap:16px">
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:4px;border-radius:18px;overflow:hidden;block-size:120px">
+          <span class="ph ph--sunset"></span><span class="ph ph--forest"></span><span class="ph ph--lake"></span>
+        </div>
+        <label class="glass-switch"><input class="glass-switch__input" type="checkbox" role="switch" checked /><span class="glass-switch__track" aria-hidden="true"><span class="glass-switch__knob amo-glass" data-glass-lens></span></span><span class="glass-switch__label">Include videos</span></label>
+        <label class="glass-switch"><input class="glass-switch__input" type="checkbox" role="switch" /><span class="glass-switch__track" aria-hidden="true"><span class="glass-switch__knob amo-glass" data-glass-lens></span></span><span class="glass-switch__label">Shared with family</span></label>
+        <label style="display:grid;gap:8px;font-weight:600">Slideshow speed
+          <span class="glass-slider"><span class="glass-slider__track" aria-hidden="true"><span class="glass-slider__fill"></span></span><span class="glass-slider__thumb amo-glass" data-glass-lens aria-hidden="true"></span><input class="glass-slider__input" type="range" min="1" max="10" value="4" /></span>
+        </label>
+        <div style="display:flex;align-items:center;justify-content:space-between;font-weight:600">Copies to print
+          <div class="glass-stepper amo-glass" role="group" aria-label="Copies to print" data-min="1" data-max="20">
+            <button class="glass-stepper__btn" type="button" data-glass-step="-1" aria-label="Fewer copies">&minus;</button>
+            <output class="glass-stepper__value" aria-live="polite">2</output>
+            <button class="glass-stepper__btn" type="button" data-glass-step="1" aria-label="More copies">+</button>
+          </div>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="glass-btn amo-glass gl-filled gl-pill" type="button" data-app-action="share"><svg class="i"><use href="#i-share" /></svg>Share album</button>
+          <button class="glass-btn amo-glass gl-pill" type="button" data-glass-open="app-delete">Delete</button>
+        </div>
+        <p style="margin:0;color:var(--amo-glass-ink-2)">Drag the handle, flick it, or use the arrow keys on it. Throw it down to close.</p>
+      </div>
+    </dialog>
+
+    <!-- Alert -->
+    <dialog class="glass-alert amo-glass gl-thick" id="app-delete" role="alertdialog" aria-labelledby="app-del-t" aria-describedby="app-del-d" data-glass-morph>
+      <h2 id="app-del-t">Delete this photo?</h2>
+      <p id="app-del-d">It will be removed from all your devices. You can restore it from Recently Deleted for 30 days.</p>
+      <div class="glass-alert__actions">
+        <button class="glass-btn amo-glass gl-pill" type="button" data-glass-close="cancel">Cancel</button>
+        <button class="glass-btn amo-glass gl-pill" type="button" data-glass-close="delete" style="color:#ff3b30">Delete</button>
+      </div>
+    </dialog>
+
+    <script src="lib/amo-glass.js"></script>
+    <script>
+      (function () {
+        var glass = Amo.glass;
+        var phone = document.getElementById("phone");
+        // Keep the island (toasts) at the top of the phone when it sits in a frame.
+        var sheetEl = document.getElementById("app-album-sheet");
+        function placeIsland() {
+          var r = phone.getBoundingClientRect(), framed = r.top > 4;
+          var root = document.documentElement.style;
+          root.setProperty("--glass-island-offset", framed ? r.top + 36 + "px" : "0px");
+          root.setProperty("--glass-island-x", framed ? r.left + r.width / 2 + "px" : "50%");
+          // In the frame, the sheet rises inside the phone's column.
+          sheetEl.style.left = framed ? r.left + 6 + "px" : "";
+          sheetEl.style.right = framed ? innerWidth - r.right + 6 + "px" : "";
+          sheetEl.style.maxInlineSize = framed ? "none" : "";
+        }
+        placeIsland();
+        addEventListener("resize", placeIsland);
+
+        document.querySelectorAll('input[name="deck-theme"]').forEach(function (i) {
+          i.addEventListener("change", function () { glass.configure({ theme: i.value }); });
+        });
+
+        var icons = {
+          check: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+          heart: '<svg viewBox="0 0 24 24" width="22" height="22" fill="#ff375f"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z"/></svg>',
+        };
+        function say(title, message, icon) { glass.toast({ title: title, message: message, icon: icons[icon || "check"] }); }
+
+        document.addEventListener("click", function (ev) {
+          var a = ev.target.closest("[data-app-action]");
+          if (!a) return;
+          var act = a.getAttribute("data-app-action");
+          if (act === "copy") say("Copied", "Photo copied to the clipboard");
+          if (act === "share") say("Link ready", "Anyone with the link can view");
+          if (act === "fav") say("Added to Favourites", "Golden hour, Sintra", "heart");
+          if (act === "slideshow") say("Slideshow", "Starting in 3 seconds");
+        });
+        document.querySelector("[data-app-fav]").addEventListener("click", function () {
+          var on = this.getAttribute("aria-pressed") !== "true";
+          this.setAttribute("aria-pressed", String(on));
+          this.style.color = on ? "#ff375f" : "#fff";
+          if (on) say("Added to Favourites", "Golden hour, Sintra", "heart");
+        });
+        document.getElementById("app-delete").addEventListener("close", function () {
+          if (this.returnValue === "delete") say("Moved to Recently Deleted", "Restore within 30 days");
+        });
+        document.getElementById("app-new").addEventListener("click", function () { say("New album", "Pick photos to add"); });
+        document.getElementById("app-search").addEventListener("click", function () { say("Search", "Try “beach 2024” or “Ana”"); });
+        document.getElementById("app-select").addEventListener("click", function () { say("Select", "Tap photos to select them"); });
+        document.querySelectorAll(".chips .glass-chip").forEach(function (c) {
+          c.addEventListener("click", function () { c.setAttribute("aria-pressed", String(c.getAttribute("aria-pressed") !== "true")); });
+        });
+        document.querySelectorAll('a[href="#"]').forEach(function (a) { a.addEventListener("click", function (e) { e.preventDefault(); }); });
+      })();
+    </script>
+  </body>
+</html>

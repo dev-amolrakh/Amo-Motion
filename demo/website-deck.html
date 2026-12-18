@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0d0a24" />
+    <title>Amo Motion: Liquid Glass website deck</title>
+    <meta name="description" content="A landing page built from Amo Motion's Liquid Glass components: adaptive glass header, tilting feature cards, pricing with a droplet toggle, and a magnifying dock." />
+    <link rel="stylesheet" href="lib/amo-glass.css" />
+    <link rel="stylesheet" href="lib/glass-demo.css" />
+    <style>
+      body.deck-web {
+        margin: 0;
+        background: var(--web-bg);
+        color: var(--web-ink);
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+        --web-bg: #f5f3fb;
+        --web-ink: #15131f;
+        --web-ink-2: #565269;
+        overflow-x: clip;
+      }
+      [data-glass-theme="dark"] body.deck-web { --web-bg: #0b0a14; --web-ink: #f3f2f8; --web-ink-2: #aaa6bd; }
+      @media (prefers-color-scheme: dark) { html:not([data-glass-theme="light"]) body.deck-web { --web-bg: #0b0a14; --web-ink: #f3f2f8; --web-ink-2: #aaa6bd; } }
+      .wrap { inline-size: min(1180px, 100% - 2 * clamp(16px, 4vw, 40px)); margin-inline: auto; }
+      section { scroll-margin-top: 96px; }
+      .kicker { margin: 0 0 10px; font-size: 0.8rem; font-weight: 750; letter-spacing: 0.08em; text-transform: uppercase; color: var(--amo-glass-accent); }
+      .h2 { margin: 0 0 12px; font-size: clamp(2rem, 4.6vw, 3.4rem); line-height: 1.02; letter-spacing: -0.045em; text-wrap: balance; }
+      .lede { margin: 0; max-inline-size: 58ch; font-size: clamp(1rem, 1.5vw, 1.15rem); line-height: 1.6; color: var(--web-ink-2); }
+
+      /* ------------------------------------------------------------- header brand */
+      .web-brand { display: inline-flex; align-items: center; gap: 10px; }
+      .web-logo { inline-size: 30px; block-size: 30px; border-radius: 10px; display: grid; place-items: center; color: #fff; background: conic-gradient(from 210deg, #ff4fa0, #ffb547, #3ec6ff, #8b5cff, #ff4fa0); }
+      .web-logo svg { inline-size: 18px; block-size: 18px; }
+
+      /* ------------------------------------------------------------- hero */
+      .hero {
+        position: relative;
+        min-block-size: min(100svh, 980px);
+        display: grid;
+        align-items: center;
+        padding: clamp(110px, 16vh, 150px) 0 clamp(60px, 10vh, 100px);
+        overflow: hidden;
+        isolation: isolate;
+        color: #fff;
+        background: radial-gradient(80% 60% at 15% 20%, #ff4fa0 0%, transparent 60%), radial-gradient(70% 60% at 90% 10%, #ffb547 0%, transparent 55%), radial-gradient(90% 80% at 70% 100%, #3ec6ff 0%, transparent 60%), linear-gradient(160deg, #2a0f6b, #0d0a24);
+      }
+      .hero .blob { opacity: 0.9; }
+      .hero__grid { display: grid; gap: clamp(32px, 5vw, 64px); align-items: center; }
+      @media (min-width: 980px) { .hero__grid { grid-template-columns: 1.05fr 1fr; } }
+      .hero h1 { margin: 0 0 18px; font-size: clamp(2.8rem, 8vw, 6rem); line-height: 0.92; letter-spacing: -0.06em; font-weight: 850; text-wrap: balance; }
+      .hero p { margin: 0 0 28px; max-inline-size: 50ch; font-size: clamp(1.05rem, 1.8vw, 1.3rem); line-height: 1.55; color: rgb(255 255 255 / 0.85); }
+      .hero__cta { display: flex; flex-wrap: wrap; gap: 12px; }
+      .hero__badges { display: flex; flex-wrap: wrap; gap: 8px; margin-block-end: 22px; }
+      /* A glass "app window" floating in the hero */
+      .window { position: relative; border-radius: 30px; --amo-glass-radius: 30px; padding: 14px; color: #fff; container-type: inline-size; }
+      .window__bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-block-end: 12px; }
+      .window__dots { display: flex; gap: 7px; padding-inline-start: 6px; }
+      .window__dots i { inline-size: 12px; block-size: 12px; border-radius: 50%; background: #ff5f57; }
+      .window__dots i:nth-child(2) { background: #febc2e; }
+      .window__dots i:nth-child(3) { background: #28c840; }
+      .window__body { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+      .window__tile { min-block-size: 120px; border-radius: 20px; --amo-glass-radius: 20px; padding: 14px; display: grid; align-content: space-between; }
+      .window__tile b { font-size: clamp(1.4rem, 7cqi, 2.2rem); letter-spacing: -0.04em; }
+      .window__tile span { font-size: 0.85rem; opacity: 0.8; }
+      .window__chart { grid-column: span 2; min-block-size: 140px; border-radius: 20px; --amo-glass-radius: 20px; padding: 14px; display: grid; grid-template-rows: auto 1fr; gap: 10px; }
+      .bars { display: flex; align-items: end; gap: 6px; }
+      .bars i { flex: 1; border-radius: 8px 8px 4px 4px; background: linear-gradient(#fff, rgb(255 255 255 / 0.35)); block-size: var(--h); }
+
+      /* ------------------------------------------------------------- features */
+      .features { position: relative; padding: clamp(70px, 10vw, 130px) 0; overflow: hidden; isolation: isolate; }
+      .features__bg { position: absolute; inset: 0; z-index: -1; background: radial-gradient(40% 50% at 10% 30%, #8b5cff55, transparent 70%), radial-gradient(40% 50% at 90% 70%, #3ec6ff55, transparent 70%); }
+      .cards { display: grid; gap: 18px; margin-block-start: 40px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+      .feature { min-block-size: 260px; display: grid; align-content: space-between; gap: 22px; color: #fff; overflow: hidden; }
+      .feature__art { position: relative; block-size: 120px; border-radius: 20px; overflow: hidden; }
+      .feature h3 { margin: 0 0 6px; font-size: 1.25rem; letter-spacing: -0.025em; }
+      .feature p { margin: 0; font-size: 0.95rem; line-height: 1.5; opacity: 0.85; }
+      .feature-wrap { position: relative; border-radius: 30px; padding: 0; isolation: isolate; }
+      .feature-wrap::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--bg); }
+      .feature-wrap .glass-card { block-size: 100%; }
+
+      /* ------------------------------------------------------------- showcase strip (glass over photo) */
+      .strip { position: relative; margin-block: 0 clamp(60px, 8vw, 110px); border-radius: 40px; overflow: hidden; min-block-size: 440px; display: grid; align-items: end; padding: clamp(18px, 3vw, 32px); isolation: isolate;
+        background: radial-gradient(circle at 70% 35%, #fff3c4 0 6%, transparent 7%), linear-gradient(#5a2bd1 0%, #ff5c8a 45%, #ffb547 62%, #1c2e6b 63%, #0b1430 100%); }
+      .strip::before { content: ""; position: absolute; inset: 60% 0 0; z-index: -1; background: repeating-linear-gradient(175deg, transparent 0 18px, rgb(255 255 255 / 0.18) 19px 20px); }
+      .strip__ui { display: flex; flex-wrap: wrap; gap: 14px; align-items: end; justify-content: space-between; color: #fff; }
+      .strip__player { display: flex; align-items: center; gap: 14px; padding: 12px 14px 12px 12px; border-radius: 28px; --amo-glass-radius: 28px; min-inline-size: min(100%, 360px); }
+      .strip__art { inline-size: 56px; block-size: 56px; border-radius: 16px; background: conic-gradient(from 90deg, #ff4fa0, #ffb547, #3ec6ff, #ff4fa0); flex: none; }
+      .strip__meta { display: grid; gap: 2px; flex: 1; min-inline-size: 0; }
+      .strip__meta b { font-size: 1.05rem; }
+      .strip__meta span { font-size: 0.88rem; opacity: 0.8; }
+
+      /* ------------------------------------------------------------- pricing */
+      .pricing { position: relative; padding: clamp(70px, 10vw, 130px) 0; overflow: hidden; isolation: isolate; color: #fff;
+        background: radial-gradient(60% 60% at 0% 0%, #ff4fa0aa, transparent 60%), radial-gradient(60% 60% at 100% 100%, #3ec6ffaa, transparent 60%), linear-gradient(135deg, #22105c, #0d0a24); }
+      .pricing .lede { color: rgb(255 255 255 / 0.8); }
+      .pricing__head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 20px; }
+      .plans { display: grid; gap: 18px; margin-block-start: 40px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); align-items: stretch; }
+      .plan { display: grid; gap: 16px; align-content: start; color: #fff; }
+      .plan.is-featured { --amo-glass-tint: #b388ff; --amo-glass-tint-opacity: 0.28; }
+      .plan h3 { margin: 0; font-size: 1.2rem; }
+      .plan__price { display: flex; align-items: baseline; gap: 6px; }
+      .plan__price b { font-size: clamp(2.4rem, 5vw, 3.2rem); letter-spacing: -0.05em; font-variant-numeric: tabular-nums; }
+      .plan ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+      .plan li { display: flex; gap: 10px; align-items: center; font-size: 0.95rem; }
+      .plan li svg { inline-size: 18px; block-size: 18px; color: #7dffb2; flex: none; }
+      .plan .glass-btn { justify-self: stretch; justify-content: center; }
+
+      /* ------------------------------------------------------------- quotes / stats */
+      .stats { padding: clamp(70px, 10vw, 120px) 0 40px; }
+      .stats .glass-widgets { margin-block-start: 34px; }
+      .stats__stage { position: relative; border-radius: 40px; padding: clamp(14px, 3vw, 28px); overflow: hidden; isolation: isolate; background: linear-gradient(135deg, #0fb5a3, #3c7dff 55%, #8b5cff); }
+
+      /* ------------------------------------------------------------- footer */
+      .web-footer { padding: 40px 0 140px; }
+      .web-footer .glass-panel { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); }
+      .web-footer h4 { margin: 0 0 10px; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--web-ink-2); }
+      .web-footer ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+      .web-footer a { color: inherit; text-decoration: none; }
+      .web-footer a:hover { text-decoration: underline; }
+      .web-footer__base { margin-block-start: 18px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; color: var(--web-ink-2); font-size: 0.9rem; }
+      .footer-scene { position: relative; border-radius: 34px; padding: clamp(10px, 2vw, 16px); background: linear-gradient(120deg, #ffb54755, #ff4fa055, #3ec6ff55); }
+    </style>
+  </head>
+  <body class="deck-web">
+    <script src="lib/icons.js"></script>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="glass-header" data-glass-header data-glass-hide>
+      <div class="glass-header__bar amo-glass" data-glass-adaptive>
+        <a class="glass-header__brand web-brand" href="#top"><span class="web-logo"><svg class="i"><use href="#i-sparkle" /></svg></span> Lumora</a>
+        <nav class="glass-header__nav" aria-label="Main">
+          <span class="glass-header__indicator amo-glass" aria-hidden="true"></span>
+          <a href="#top" aria-current="page">Product</a>
+          <a href="#features">Features</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#customers">Customers</a>
+        </nav>
+        <div class="glass-header__actions">
+          <div class="glass-search" style="--glass-search-w:min(240px,60vw)">
+            <button class="glass-search__toggle glass-btn amo-glass gl-icon gl-sm" type="button" aria-label="Search" aria-expanded="false" aria-controls="web-search"><svg class="i"><use href="#i-search" /></svg></button>
+            <div class="glass-search__field amo-glass" hidden>
+              <svg class="i" aria-hidden="true"><use href="#i-search" /></svg>
+              <input id="web-search" type="search" placeholder="Search docs" aria-label="Search docs" />
+              <button class="glass-search__clear" type="button" aria-label="Clear search"><svg class="i"><use href="#i-close" /></svg></button>
+            </div>
+          </div>
+          <a class="glass-btn amo-glass gl-pill gl-sm glass-header__cta" href="#pricing">Sign in</a>
+          <a class="glass-btn amo-glass gl-filled gl-pill gl-sm glass-header__cta" href="#pricing">Start free</a>
+          <button class="glass-btn amo-glass gl-icon glass-header__burger" type="button" aria-expanded="false" aria-controls="web-menu" aria-label="Open menu"><span class="glass-burger" aria-hidden="true"></span></button>
+        </div>
+      </div>
+      <dialog class="glass-header__menu amo-glass gl-thick" id="web-menu" aria-label="Menu">
+        <div class="glass-header__menu-top">Lumora <button class="glass-btn amo-glass gl-icon gl-sm" type="button" data-glass-close aria-label="Close menu"><svg class="i"><use href="#i-close" /></svg></button></div>
+        <nav aria-label="Main">
+          <a href="#top">Product</a><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#customers">Customers</a>
+          <a href="glass.html">Liquid Glass components</a><a href="app-deck.html">App deck demo</a>
+        </nav>
+      </dialog>
+    </header>
+
+    <main id="main">
+      <!-- ============================================================ hero -->
+      <section class="hero" id="top" aria-labelledby="hero-h" data-glass-theme="dark">
+        <span class="blob" style="--c:#ff4fa0;--d:min(60vw,620px);left:-10%;top:-10%;--x1:120px;--y1:80px" aria-hidden="true"></span>
+        <span class="blob" style="--c:#3ec6ff;--d:min(55vw,560px);right:-12%;bottom:-20%;--t:21s;--x1:-140px;--y1:-60px" aria-hidden="true"></span>
+        <span class="blob" style="--c:#ffd36e;--d:min(40vw,380px);left:45%;top:5%;--t:17s;--x1:-60px;--y1:120px" aria-hidden="true"></span>
+        <div class="wrap hero__grid">
+          <div>
+            <div class="hero__badges">
+              <span class="glass-chip amo-glass gl-tag" style="color:#fff"><svg class="i"><use href="#i-sparkle" /></svg>New: live dashboards</span>
+            </div>
+            <h1 id="hero-h">Your metrics, through clear glass.</h1>
+            <p>Lumora turns every number your team watches into one calm, live view. Drag things around, share a link, and stop exporting CSVs.</p>
+            <div class="hero__cta">
+              <a class="glass-btn amo-glass gl-filled gl-pill gl-lg" href="#pricing">Start free<svg class="i"><use href="#i-chevron" /></svg></a>
+              <button class="glass-btn amo-glass gl-pill gl-lg" type="button" id="web-demo" style="color:#fff"><svg class="i"><use href="#i-play" /></svg>Watch the tour</button>
+            </div>
+          </div>
+          <div class="window amo-glass gl-clear" data-glass-tilt="5" role="img" aria-label="Preview of the Lumora dashboard">
+            <div class="window__bar">
+              <span class="window__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <div class="glass-toolbar" role="toolbar" aria-label="View">
+                <div class="glass-toolbar__group amo-glass gl-clear">
+                  <button class="glass-toolbar__btn" type="button" aria-pressed="true" aria-label="Grid"><svg class="i"><use href="#i-grid" /></svg></button>
+                  <button class="glass-toolbar__btn" type="button" aria-pressed="false" aria-label="List"><svg class="i"><use href="#i-list" /></svg></button>
+                </div>
+              </div>
+            </div>
+            <nav class="glass-breadcrumb amo-glass gl-clear" aria-label="Breadcrumb" style="margin-block-end:12px;color:#fff">
+              <ol><li><a href="#top">Workspace</a></li><li><a href="#top">Growth</a></li><li><a href="#top" aria-current="page">Weekly</a></li></ol>
+            </nav>
+            <div class="window__body">
+              <div class="window__tile amo-glass gl-clear" data-glass-depth style="--glass-depth:16"><span>Active users</span><b>48.2k</b></div>
+              <div class="window__tile amo-glass gl-clear" data-glass-depth style="--glass-depth:16"><span>Conversion</span><b>6.4%</b></div>
+              <div class="window__chart amo-glass gl-clear" data-glass-depth style="--glass-depth:10">
+                <span style="font-size:.85rem;opacity:.8">Sign-ups, last 12 weeks</span>
+                <div class="bars" aria-hidden="true"><i style="--h:30%"></i><i style="--h:42%"></i><i style="--h:38%"></i><i style="--h:55%"></i><i style="--h:50%"></i><i style="--h:62%"></i><i style="--h:58%"></i><i style="--h:70%"></i><i style="--h:66%"></i><i style="--h:80%"></i><i style="--h:76%"></i><i style="--h:94%"></i></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================ features -->
+      <section class="features" id="features" aria-labelledby="feat-h">
+        <div class="features__bg" aria-hidden="true"></div>
+        <div class="wrap">
+          <p class="kicker">Features</p>
+          <h2 class="h2" id="feat-h">Built to be looked at all day.</h2>
+          <p class="lede">Every panel is glass over your data: you always see where you are, and the light moves with your pointer. Hover the cards.</p>
+          <div class="cards">
+            <div class="feature-wrap" style="--bg:linear-gradient(135deg,#ff4fa0,#ff9a5a)">
+              <article class="glass-card amo-glass gl-clear feature" data-glass-tilt>
+                <div class="feature__art" data-glass-depth style="--glass-depth:18"><span class="glass-ring" style="--p:.82;--ring:#fff;margin:12px" role="img" aria-label="82 percent"></span></div>
+                <div><h3>Live, not refreshed</h3><p>Numbers stream in as they change. No reload button, no stale tabs.</p></div>
+              </article>
+            </div>
+            <div class="feature-wrap" style="--bg:linear-gradient(135deg,#3ec6ff,#3c7dff)">
+              <article class="glass-card amo-glass gl-clear feature" data-glass-tilt>
+                <div class="feature__art" data-glass-depth style="--glass-depth:18"><div class="bars" style="block-size:100%;padding:12px;box-sizing:border-box" aria-hidden="true"><i style="--h:40%"></i><i style="--h:65%"></i><i style="--h:50%"></i><i style="--h:85%"></i><i style="--h:70%"></i></div></div>
+                <div><h3>Drag to compare</h3><p>Drop one chart on another to overlay them. Pull apart to split.</p></div>
+              </article>
+            </div>
+            <div class="feature-wrap" style="--bg:linear-gradient(135deg,#8b5cff,#d14cff)">
+              <article class="glass-card amo-glass gl-clear feature" data-glass-tilt>
+                <div class="feature__art" data-glass-depth style="--glass-depth:18;display:flex;gap:8px;align-items:center;padding:12px;box-sizing:border-box">
+                  <span class="glass-chip amo-glass gl-tag" style="color:#fff">Ana</span><span class="glass-chip amo-glass gl-tag" style="color:#fff">Kofi</span><span class="glass-chip amo-glass gl-tag" style="color:#fff">+3</span>
+                </div>
+                <div><h3>Share a link</h3><p>Anyone you invite sees the same live view, with their own filters.</p></div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="wrap">
+        <div class="strip" role="group" aria-label="Glass controls over a sunset photo" data-glass-theme="dark">
+          <div class="strip__ui">
+            <div class="strip__player amo-glass">
+              <span class="strip__art" aria-hidden="true"></span>
+              <span class="strip__meta"><b>Focus mix</b><span>Lumora Radio &middot; for deep work</span></span>
+              <button class="glass-btn amo-glass gl-icon gl-filled" type="button" aria-label="Play" id="web-play" style="flex:none"><svg class="i"><use href="#i-play" /></svg></button>
+            </div>
+            <div class="glass-seg amo-glass" role="radiogroup" aria-label="Quality" style="color:#fff">
+              <span class="glass-seg__droplet amo-glass" aria-hidden="true"></span>
+              <label class="glass-seg__item"><input type="radio" name="web-q" checked /><span>Auto</span></label>
+              <label class="glass-seg__item"><input type="radio" name="web-q" /><span>HD</span></label>
+              <label class="glass-seg__item"><input type="radio" name="web-q" /><span>4K</span></label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================================ pricing -->
+      <section class="pricing" id="pricing" aria-labelledby="price-h" data-glass-theme="dark">
+        <span class="blob" style="--c:#ff4fa0;--d:420px;left:-120px;bottom:-140px" aria-hidden="true"></span>
+        <div class="wrap">
+          <div class="pricing__head">
+            <div>
+              <p class="kicker" style="color:#ffb6e1">Pricing</p>
+              <h2 class="h2" id="price-h">Simple plans. Clear, like the glass.</h2>
+              <p class="lede">Start free, upgrade when your team grows. Cancel any time.</p>
+            </div>
+            <div class="glass-seg amo-glass gl-lg" role="radiogroup" aria-label="Billing period" id="billing">
+              <span class="glass-seg__droplet amo-glass" aria-hidden="true"></span>
+              <label class="glass-seg__item"><input type="radio" name="billing" value="month" checked /><span>Monthly</span></label>
+              <label class="glass-seg__item"><input type="radio" name="billing" value="year" /><span>Yearly &minus;20%</span></label>
+            </div>
+          </div>
+          <div class="plans">
+            <article class="glass-card amo-glass plan" data-glass-tilt="4" aria-labelledby="p1">
+              <h3 id="p1">Starter</h3>
+              <div class="plan__price"><b data-m="0" data-y="0">$0</b><span>/ month</span></div>
+              <ul><li><svg class="i"><use href="#i-check" /></svg>3 dashboards</li><li><svg class="i"><use href="#i-check" /></svg>1 day of history</li><li><svg class="i"><use href="#i-check" /></svg>Community help</li></ul>
+              <a class="glass-btn amo-glass gl-pill" href="#pricing" style="color:#fff">Start free</a>
+            </article>
+            <article class="glass-card amo-glass plan is-featured" data-glass-tilt="4" aria-labelledby="p2">
+              <h3 id="p2">Team <span class="glass-chip amo-glass gl-tag" style="color:#fff;margin-inline-start:6px">Popular</span></h3>
+              <div class="plan__price"><b data-m="24" data-y="19">$24</b><span>/ seat / month</span></div>
+              <ul><li><svg class="i"><use href="#i-check" /></svg>Unlimited dashboards</li><li><svg class="i"><use href="#i-check" /></svg>1 year of history</li><li><svg class="i"><use href="#i-check" /></svg>Live sharing links</li><li><svg class="i"><use href="#i-check" /></svg>Alerts to chat</li></ul>
+              <a class="glass-btn amo-glass gl-filled gl-pill" href="#pricing">Try Team free</a>
+            </article>
+            <article class="glass-card amo-glass plan" data-glass-tilt="4" aria-labelledby="p3">
+              <h3 id="p3">Enterprise</h3>
+              <div class="plan__price"><b data-m="49" data-y="39">$49</b><span>/ seat / month</span></div>
+              <ul><li><svg class="i"><use href="#i-check" /></svg>Single sign-on</li><li><svg class="i"><use href="#i-check" /></svg>Unlimited history</li><li><svg class="i"><use href="#i-check" /></svg>Audit log</li><li><svg class="i"><use href="#i-check" /></svg>A named engineer</li></ul>
+              <button class="glass-btn amo-glass gl-pill" type="button" data-glass-open="web-contact" data-glass-morph style="color:#fff">Talk to us</button>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================ customers -->
+      <section class="stats" id="customers" aria-labelledby="cust-h">
+        <div class="wrap">
+          <p class="kicker">Customers</p>
+          <h2 class="h2" id="cust-h">Teams that watch closely.</h2>
+          <div class="stats__stage">
+            <div class="glass-widgets">
+              <div class="glass-widget amo-glass gl-md" data-glass-adaptive>
+                <span class="glass-widget__label">Harbor &amp; Pine</span><span style="font-weight:650;font-size:1.05rem;line-height:1.4">&ldquo;We closed four dashboards tools and kept one tab open.&rdquo;</span>
+                <span class="glass-widget__meta">Ops lead</span>
+              </div>
+              <div class="glass-widget amo-glass" data-glass-adaptive>
+                <span class="glass-widget__label">Uptime</span><span class="glass-widget__big">99.99%</span><span class="glass-widget__meta">last 12 months</span>
+              </div>
+              <div class="glass-widget amo-glass" data-glass-adaptive>
+                <span class="glass-widget__label">Teams</span><span class="glass-widget__big">3,400</span><span class="glass-widget__meta">in 61 countries</span>
+              </div>
+              <div class="glass-widget amo-glass" data-glass-adaptive>
+                <span class="glass-widget__label">Setup</span><div class="glass-ring" style="--p:.9;--ring:#30d158" role="img" aria-label="90 percent set up in a day"></div><span class="glass-widget__meta">live in a day</span>
+              </div>
+              <div class="glass-widget amo-glass" data-glass-adaptive>
+                <span class="glass-widget__label">Rating</span><span class="glass-widget__big">4.9</span><span class="glass-widget__meta">from 1,200 reviews</span>
+              </div>
+              <div class="glass-widget amo-glass gl-md" data-glass-adaptive>
+                <span class="glass-widget__label">Oddleaf Studio</span><span style="font-weight:650;font-size:1.05rem;line-height:1.4">&ldquo;The first analytics tool our designers open on purpose.&rdquo;</span>
+                <span class="glass-widget__meta">Head of product</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="web-footer">
+      <div class="wrap">
+        <div class="footer-scene">
+          <div class="glass-panel amo-glass gl-regular">
+            <div><span class="web-brand" style="font-weight:750;font-size:1.1rem"><span class="web-logo"><svg class="i"><use href="#i-sparkle" /></svg></span> Lumora</span><p style="margin:12px 0 0;color:var(--web-ink-2)">A fictional product, made to show Amo Motion's Liquid Glass.</p></div>
+            <div><h4>Product</h4><ul><li><a href="#features">Features</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#customers">Customers</a></li></ul></div>
+            <div><h4>Library</h4><ul><li><a href="glass.html">Components</a></li><li><a href="app-deck.html">App deck</a></li><li><a href="index.html">All effects</a></li></ul></div>
+            <div><h4>Theme</h4>
+              <div class="glass-seg amo-glass gl-sm" role="radiogroup" aria-label="Theme">
+                <span class="glass-seg__droplet amo-glass" aria-hidden="true"></span>
+                <label class="glass-seg__item"><input type="radio" name="web-theme" value="auto" checked /><span>Auto</span></label>
+                <label class="glass-seg__item"><input type="radio" name="web-theme" value="light" /><span>Light</span></label>
+                <label class="glass-seg__item"><input type="radio" name="web-theme" value="dark" /><span>Dark</span></label>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="web-footer__base"><span>Original demo content. No third-party assets.</span><a class="glass-btn amo-glass gl-pill gl-sm" href="#top"><svg class="i" style="rotate:-90deg"><use href="#i-chevron" /></svg>Back to top</a></div>
+      </div>
+    </footer>
+
+    <!-- The site dock: a quick way around the page -->
+    <nav class="glass-dock is-fixed" aria-label="Jump to">
+      <div class="glass-dock__shelf amo-glass" aria-hidden="true"></div>
+      <ul class="glass-dock__list">
+        <li><a class="glass-dock__item is-running" href="#top" style="--c1:#ff8ac2;--c2:#ff3d8b"><span class="glass-dock__icon"><svg class="i"><use href="#i-home" /></svg></span><span class="glass-dock__label">Product</span></a></li>
+        <li><a class="glass-dock__item" href="#features" style="--c1:#8fe9ff;--c2:#1f8bff"><span class="glass-dock__icon"><svg class="i"><use href="#i-layers" /></svg></span><span class="glass-dock__label">Features</span></a></li>
+        <li><a class="glass-dock__item" href="#pricing" style="--c1:#ffd36b;--c2:#ff9f0a"><span class="glass-dock__icon"><svg class="i"><use href="#i-cart" /></svg></span><span class="glass-dock__label">Pricing</span></a></li>
+        <li><a class="glass-dock__item" href="#customers" style="--c1:#7ef0b0;--c2:#12a16a"><span class="glass-dock__icon"><svg class="i"><use href="#i-star" /></svg></span><span class="glass-dock__label">Customers</span></a></li>
+        <li class="glass-dock__sep" aria-hidden="true"></li>
+        <li><a class="glass-dock__item" href="glass.html" style="--c1:#c29bff;--c2:#7b3dff"><span class="glass-dock__icon"><svg class="i"><use href="#i-sparkle" /></svg></span><span class="glass-dock__label">Components</span></a></li>
+        <li><a class="glass-dock__item" href="app-deck.html" style="--c1:#d0d4dc;--c2:#7b8190"><span class="glass-dock__icon"><svg class="i"><use href="#i-phone" /></svg></span><span class="glass-dock__label">App deck</span></a></li>
+      </ul>
+    </nav>
+
+    <dialog class="glass-modal amo-glass gl-thick" id="web-contact" aria-labelledby="contact-h" data-glass-dismiss data-glass-morph>
+      <h2 id="contact-h">Talk to sales</h2>
+      <p style="margin:0 0 14px;color:var(--amo-glass-ink-2)">Tell us about your team. We reply within a working day.</p>
+      <form method="dialog" style="display:grid;gap:12px" id="contact-form">
+        <div class="glass-search gl-inline"><div class="glass-search__field amo-glass"><svg class="i" aria-hidden="true"><use href="#i-user" /></svg><input name="name" placeholder="Your name" aria-label="Your name" required /></div></div>
+        <div class="glass-search gl-inline"><div class="glass-search__field amo-glass"><svg class="i" aria-hidden="true"><use href="#i-mail" /></svg><input name="email" type="email" placeholder="Work email" aria-label="Work email" required /></div></div>
+        <label class="glass-check"><input type="checkbox" name="demo" checked /><span class="glass-check__box amo-glass" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg></span>Book a live demo</label>
+        <div class="glass-modal__actions">
+          <button class="glass-btn amo-glass gl-pill" type="button" data-glass-close>Cancel</button>
+          <button class="glass-btn amo-glass gl-filled gl-pill" type="submit" value="send">Send</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script src="lib/amo-glass.js"></script>
+    <script>
+      (function () {
+        var glass = Amo.glass;
+        var ok = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+
+        // Billing toggle: prices count to their new value on a spring.
+        document.querySelectorAll('input[name="billing"]').forEach(function (r) {
+          r.addEventListener("change", function () {
+            var yearly = r.value === "year";
+            document.querySelectorAll(".plan__price b").forEach(function (b) {
+              var from = parseFloat(b.textContent.replace(/[^0-9.]/g, "")) || 0;
+              var to = parseFloat(b.getAttribute(yearly ? "data-y" : "data-m"));
+              var s = new glass.Spring({ value: from, config: "snappy", onUpdate: function (v) { b.textContent = "$" + Math.round(v); } });
+              s.set(to);
+            });
+          });
+        });
+        document.querySelectorAll('input[name="web-theme"]').forEach(function (i) {
+          i.addEventListener("change", function () { glass.configure({ theme: i.value }); });
+        });
+        document.getElementById("web-demo").addEventListener("click", function () {
+          glass.toast({ title: "Tour starting", message: "2 minutes, with sound", icon: ok });
+        });
+        document.getElementById("web-play").addEventListener("click", function () {
+          var on = this.getAttribute("aria-label") === "Play";
+          this.setAttribute("aria-label", on ? "Pause" : "Play");
+          this.querySelector("use").setAttribute("href", on ? "#i-pause" : "#i-play");
+        });
+        document.getElementById("web-contact").addEventListener("close", function () {
+          if (this.returnValue === "send") glass.toast({ title: "Thanks!", message: "We'll be in touch within a day", icon: ok });
+        });
+        // Header nav follows the section in view.
+        var links = Array.prototype.slice.call(document.querySelectorAll(".glass-header__nav a"));
+        var nav = document.querySelector(".glass-header__nav");
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (!e.isIntersecting) return;
+            links.forEach(function (a) {
+              if (a.getAttribute("href") === "#" + e.target.id) a.setAttribute("aria-current", "page");
+              else a.removeAttribute("aria-current");
+            });
+            nav.dispatchEvent(new CustomEvent("amo:sync"));
+          });
+        }, { rootMargin: "-45% 0px -50% 0px" });
+        ["top", "features", "pricing", "customers"].forEach(function (id) { io.observe(document.getElementById(id)); });
+      })();
+    </script>
+  </body>
+</html>
