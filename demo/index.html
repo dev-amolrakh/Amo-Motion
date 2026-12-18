@@ -682,6 +682,10 @@
           color 0.2s,
           border-color 0.2s;
       }
+      .copy--prompt {
+        border-color: var(--motif);
+        color: var(--motif);
+      }
       .copy:hover,
       .copy.is-done {
         background: var(--ink);
@@ -6445,6 +6449,7 @@
         <div class="item__actions">
           <button type="button" class="copy" data-sec="${key}" data-kind="css"  data-fx="${e.fx}" aria-label="Copy CSS for ${sec.label.toLowerCase()} ${e.name}">Copy CSS</button>
           <button type="button" class="copy" data-sec="${key}" data-kind="html" data-fx="${e.fx}" aria-label="Copy HTML for ${sec.label.toLowerCase()} ${e.name}">Copy HTML</button>
+          <button type="button" class="copy copy--prompt" data-sec="${key}" data-kind="prompt" data-fx="${e.fx}" aria-label="Copy an AI agent prompt for ${sec.label.toLowerCase()} ${e.name}" title="A prompt for an AI coding agent, with this component's CSS, HTML and motion">Copy prompt</button>
         </div>
       </li>`;
             })
@@ -7208,7 +7213,7 @@
         };
 
         function buildHtml(kind, e) {
-          let html = SECTIONS[kind].demo(e, e.fx);
+          let html = SECTIONS[kind].demo(e, CONTROL_KEYS.has(kind) ? e.fx : undefined);
           if (GOO_NEEDED.has(`${kind}:${e.fx}`))
             html = `<!-- The goo filter of the liquid effect: once per page (amo.js adds it by itself) -->\n${GOO_SVG}\n\n${html}`;
           const snip = SNIPPETS[`${kind}:${e.fx}`];
@@ -7228,6 +7233,68 @@
             rootBlock(VARS.all),
             ...rest,
           ].join("\n\n");
+        }
+
+        /* A prompt for an AI coding agent: what the component is, how to add it
+           without losing its motion, and its exact CSS, HTML and script. */
+        const FAMILY = {
+          buttons: [".btn", "button hover effect"],
+          toggles: [".tg", "toggle group (segmented control)"],
+          switches: [".switch", "switch"],
+          docks: [".dock", "floating dock"],
+          cards: [".cd", "card hover effect"],
+          text: [".tx", "text hover effect"],
+          icons: [".icon", "icon hover effect"],
+          images: [".img", "image hover effect"],
+          navs: [".nav-link", "navigation link hover effect"],
+          badges: [".badge", "badge hover effect"],
+          lists: [".list-item", "list item hover effect"],
+        };
+        function buildPrompt(kind, e) {
+          const [base, what] = FAMILY[kind];
+          const cls = `${SECTIONS[kind].prefix}-${e.fx}`;
+          const html = buildHtml(kind, e);
+          const hasScript = html.includes("<script>");
+          const goo = GOO_NEEDED.has(`${kind}:${e.fx}`);
+          const css = buildCss(kind, e);
+          const own = (html.replace(/<svg[\s\S]*?<\/svg>/, "").match(/class="([^"]+)"/) || [, `${base.slice(1)} ${cls}`])[1];
+          const roots = own.split(/\s+/).map((c) => "." + c).join(" ");
+          const notes = [
+            `Recreate it exactly: the same motion, durations, easing curves, delays and colors. Do not simplify the animation, swap in another animation library, or replace the CSS transitions with JavaScript.`,
+            `Keep the class names (\`${roots}\` and the \`__\` element classes) so the CSS below works unchanged. If my project has a naming convention, rename them consistently in both the CSS and the markup.`,
+            `Put the CSS in my global stylesheet or the component's stylesheet. The \`:root\` block holds the design tokens (\`--fill\` = brand/fill color, \`--on\` = text on the fill, \`--ink\` = text, \`--dur\` = speed, \`--radius\` = corner radius, ...): map them to my existing theme tokens if I have them, otherwise keep them as they are.`,
+            `Use the HTML structure below. In React, Vue, Svelte, Angular or similar, make it a reusable component: convert the attributes (\`class\` to \`className\`, \`for\` to \`htmlFor\`, \`aria-*\` kept as is), make the labels, options and state props, and keep every element, input and \`aria\` attribute the CSS or accessibility relies on.`,
+            kind === "toggles" || (kind === "docks" && /<input/.test(html))
+              ? `The thumb follows the checked radio input through CSS \`:has()\`; keep the inputs (controlled or uncontrolled) rather than replacing them with divs.`
+              : kind === "switches"
+                ? `The switch is a real checkbox with \`role="switch"\`; keep it, and bind \`checked\` / \`onChange\` to my state.`
+                : "",
+            hasScript
+              ? `It needs the small script at the end of the HTML. In a framework, run it in the component's mount hook (e.g. \`useEffect\` / \`onMounted\`), scope it to the component's own element instead of \`document.querySelector\`, and remove the listeners on unmount.`
+              : "",
+            goo
+              ? `The liquid effect needs the inline SVG goo filter shown in the HTML (\`#amo-goo\` / \`#amo-goo-sm\`). Render it once per page, for example in the root layout, not once per component.`
+              : "",
+            `Keep the \`@media (prefers-reduced-motion: reduce)\` rule, the visible \`:focus-visible\` styles and the keyboard behavior.`,
+            `When done, tell me which files you changed and show the component in use.`,
+          ].filter(Boolean);
+          return `Add the "${e.name}" ${what} from the Amo Motion library (https://github.com/dev-amolrakh/Amo-Motion, demo https://amo-hover.vercel.app/) to my project.
+
+What it does: ${e.desc}
+
+Instructions:
+${notes.map((n) => `- ${n}`).join("\n")}
+
+CSS:
+\`\`\`css
+${css}
+\`\`\`
+
+HTML${hasScript ? " (with its script)" : ""}:
+\`\`\`html
+${html}
+\`\`\`
+`;
         }
 
         async function copyText(text) {
@@ -7278,13 +7345,13 @@
           if (!btn) return;
           const kind = btn.dataset.sec;
           const e = SECTIONS[kind].list.find((x) => x.fx === btn.dataset.fx);
-          const isCss = btn.dataset.kind === "css";
-          copyWithFeedback(
-            btn,
-            isCss ? buildCss(kind, e) : buildHtml(kind, e),
-            isCss ? "Copy CSS" : "Copy HTML",
-            `${isCss ? "CSS" : "HTML"} for ${e.name} copied`,
-          );
+          const what = btn.dataset.kind;
+          const COPY = {
+            css: ["Copy CSS", "CSS", () => buildCss(kind, e)],
+            html: ["Copy HTML", "HTML", () => buildHtml(kind, e)],
+            prompt: ["Copy prompt", "AI agent prompt", () => buildPrompt(kind, e)],
+          }[what];
+          copyWithFeedback(btn, COPY[2](), COPY[0], `${COPY[1]} for ${e.name} copied`);
         });
         $("#copy-all").addEventListener("click", (ev) =>
           copyWithFeedback(

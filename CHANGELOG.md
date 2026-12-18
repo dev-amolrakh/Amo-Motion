@@ -15,6 +15,11 @@ All notable changes to Amo Motion are documented here.
 - Docks (`.dock`, `.dk-*`): liquid capsule, compact, right-edge tab, dock-to-edge handoff, message stack, magnify, label pop and speed dial.
 - `amo.js`: goo filters, stretch direction, button toggle groups, handoff, speed dial and shrink-on-scroll helpers (`Amo.controls`).
 - Demo pages for the three new families with Copy CSS / Copy HTML and replay.
+- "Copy prompt" on every component: a prompt for an AI coding agent with the component's CSS, HTML, script and instructions to keep its motion.
+
+### Fixed
+
+- Copy HTML for buttons no longer includes the demo's own aria-labelledby ids.
 
 ## [1.0.0] - 2026-09-23
 

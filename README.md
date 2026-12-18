@@ -189,6 +189,7 @@ The demo lets you:
 - switch light/dark presentation
 - replay animations
 - copy individual CSS and HTML snippets
+- copy a ready-made **AI agent prompt** for any component ("Copy prompt"): paste it into Claude Code, Cursor, Copilot or any coding agent and it adds the component with the same motion, with its exact CSS, HTML and script inside
 - inspect accessibility and reduced-motion behavior
 
 ## Browser support
