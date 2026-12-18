@@ -2,6 +2,26 @@
 
 All notable changes to Amo Motion are documented here.
 
+## [2.1.0] - 2026-12-19
+
+### Added
+
+- **Liquid Glass** (`src/amo-glass.css`, `src/amo-glass.js`), opt-in and separate from `amo.css` / `amo.js`:
+  - A glass material with edge refraction from runtime SVG displacement maps (Chromium), chromatic dispersion, frost and tint, a rim and specular highlight lit by pointer, device tilt or idle drift, elevation and adaptive contrast. Tuned with `--amo-glass-*` variables and the presets `clear`, `regular`, `thick`, `tinted` and `dark`.
+  - Spring motion core: closed-form, interruptible, velocity-aware springs, FLIP morphs, rubber-band drag with momentum, press squish, droplet selection with velocity stretch, and merging (goo) droplets.
+  - Components: header, tab bar, website dock, sidebar, toolbar, breadcrumb, title bar with a collapsing large title, button, FAB, toggle, slider, segmented control, search bar, stepper, checkbox, chip, card, panel, sheet, modal, alert, menu / context menu, tooltip, toast and widgets.
+  - Quality tiers (ultra / high / medium / low) picked from features, hardware, Save-Data and a frame probe. A runtime governor stops the ambient light and then lowers the tier when frames drop.
+  - Accessibility: reduced motion, reduced transparency, more contrast and forced colours; focus rings, focus traps and keyboard support throughout.
+  - `Amo.createLiquidGlass(el, options)` and `Amo.glass` API; TypeScript types (`src/amo-glass.d.ts`).
+  - Optional React wrappers (`src/react/amo-glass-react.js`): `LiquidGlassProvider`, `LiquidGlass`, `GlassMount`, `useLiquidGlass`, `useSpring`, `useAmoGlass`.
+- Demos: `demo/glass.html` (docs page per component), `demo/app-deck.html`, `demo/website-deck.html`.
+- `docs/LIQUID-GLASS.md`.
+- Unit tests for the spring, morph, colour, tier and displacement-map math (`npm test`).
+
+### Changed
+
+- The showcase sidebar links to the Liquid Glass docs.
+
 ## [2.0.0] - 2026-12-19
 
 ### Changed

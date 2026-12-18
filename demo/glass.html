@@ -1,0 +1,898 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#1c1440" />
+    <title>Amo Motion: Liquid Glass components</title>
+    <meta name="description" content="Liquid Glass for the web: a refracting, light-catching glass material with springy, gooey motion, and 25 components built from it." />
+    <link rel="stylesheet" href="lib/amo-glass.css" />
+    <link rel="stylesheet" href="lib/glass-demo.css" />
+  </head>
+  <body>
+    <script src="lib/icons.js"></script>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <!-- The page header is the GlassHeader component itself -->
+    <header class="glass-header docs-header" data-glass-header>
+      <div class="glass-header__bar amo-glass" data-glass-adaptive>
+        <a class="glass-header__brand" href="#top"><span class="brand-mark"><svg class="i"><use href="#i-sparkle" /></svg></span> Liquid Glass</a>
+        <nav class="glass-header__nav" aria-label="Sections">
+          <span class="glass-header__indicator amo-glass" aria-hidden="true"></span>
+          <a href="#material" aria-current="page">Material</a>
+          <a href="#button">Controls</a>
+          <a href="#header">Navigation</a>
+          <a href="#card">Surfaces</a>
+          <a href="#support">Support</a>
+        </nav>
+        <div class="glass-header__actions">
+          <a class="glass-btn amo-glass gl-filled gl-pill gl-sm glass-header__cta" href="app-deck.html">App Deck</a>
+          <a class="glass-btn amo-glass gl-pill gl-sm glass-header__cta" href="website-deck.html">Website Deck</a>
+          <button class="glass-btn amo-glass gl-icon glass-header__burger" type="button" aria-expanded="false" aria-controls="docs-menu" aria-label="Open menu"><span class="glass-burger" aria-hidden="true"></span></button>
+        </div>
+      </div>
+      <dialog class="glass-header__menu amo-glass gl-thick" id="docs-menu" aria-label="Menu">
+        <div class="glass-header__menu-top">Liquid Glass <button class="glass-btn amo-glass gl-icon gl-sm" type="button" data-glass-close aria-label="Close menu"><svg class="i"><use href="#i-close" /></svg></button></div>
+        <nav aria-label="Sections">
+          <a href="#material">Material</a><a href="#button">Controls</a><a href="#header">Navigation</a><a href="#card">Surfaces</a><a href="#support">Browser support</a>
+          <a href="app-deck.html">App Deck demo</a><a href="website-deck.html">Website Deck demo</a><a href="index.html">All Amo Motion effects</a>
+        </nav>
+      </dialog>
+    </header>
+
+    <div class="docs-shell" id="top">
+      <aside class="docs-nav" aria-label="Components">
+        <nav class="glass-sidebar amo-glass gl-thick" id="docs-sidebar" aria-label="Components">
+          <span class="glass-sidebar__indicator amo-glass" aria-hidden="true"></span>
+          <p class="glass-sidebar__title">Material</p>
+          <a class="glass-sidebar__link" href="#material" aria-current="page">Glass material</a>
+          <a class="glass-sidebar__link" href="#merge">Merging droplets</a>
+          <p class="glass-sidebar__title">Controls</p>
+          <a class="glass-sidebar__link" href="#button">Button &amp; FAB</a>
+          <a class="glass-sidebar__link" href="#switch">Toggle</a>
+          <a class="glass-sidebar__link" href="#slider">Slider</a>
+          <a class="glass-sidebar__link" href="#segmented">Segmented control</a>
+          <a class="glass-sidebar__link" href="#search">Search bar</a>
+          <a class="glass-sidebar__link" href="#stepper">Stepper, checkbox, chips</a>
+          <p class="glass-sidebar__title">Navigation</p>
+          <a class="glass-sidebar__link" href="#header">Header</a>
+          <a class="glass-sidebar__link" href="#tabbar">App tab bar</a>
+          <a class="glass-sidebar__link" href="#dock">Website dock</a>
+          <a class="glass-sidebar__link" href="#sidebar">Sidebar, toolbar, breadcrumb</a>
+          <p class="glass-sidebar__title">Surfaces</p>
+          <a class="glass-sidebar__link" href="#card">Card &amp; panel</a>
+          <a class="glass-sidebar__link" href="#sheet">Bottom sheet</a>
+          <a class="glass-sidebar__link" href="#modal">Modal &amp; alert</a>
+          <a class="glass-sidebar__link" href="#menu">Menu &amp; context menu</a>
+          <a class="glass-sidebar__link" href="#toast">Toast &amp; tooltip</a>
+          <a class="glass-sidebar__link" href="#widgets">Widgets</a>
+          <a class="glass-sidebar__link" href="#support">Browser support</a>
+        </nav>
+      </aside>
+
+      <main id="main">
+        <!-- ================================================= hero + lab -->
+        <section class="docs-hero scene" aria-labelledby="h-hero">
+          <span class="blob" style="--c:#ff7aa2;--d:320px;left:-60px;top:-40px;--t:14s"></span>
+          <span class="blob" style="--c:#7ef0d9;--d:260px;right:6%;top:20%;--t:18s;--x1:-120px;--y1:60px"></span>
+          <span class="blob" style="--c:#ffd36b;--d:220px;left:40%;bottom:-60px;--t:12s;--x1:90px;--y1:-80px"></span>
+          <h1 id="h-hero">Glass that bends light, catches it, and flows.</h1>
+          <p class="amo-glass gl-clear" style="padding:14px 18px;border-radius:22px;color:#fff">
+            The edges refract what is behind them, the rim lights up from your pointer or your phone's tilt, presses squish, and selections slide like droplets. Pure CSS + a small engine, no dependencies.
+          </p>
+          <div class="row">
+            <a class="glass-btn amo-glass gl-filled gl-pill gl-lg" href="app-deck.html">Open the App Deck</a>
+            <a class="glass-btn amo-glass gl-pill gl-lg" href="website-deck.html" style="color:#fff">Website Deck</a>
+            <button class="glass-btn amo-glass gl-icon gl-lg" type="button" id="hero-toast" aria-label="Show a notification" data-glass-tip="Show a notification" style="color:#fff"><svg class="i"><use href="#i-bell" /></svg></button>
+          </div>
+        </section>
+
+        <section class="doc" aria-labelledby="h-lab">
+          <div class="doc__head">
+            <p class="doc__kicker">Environment</p>
+            <h2 id="h-lab">Try it in every mode</h2>
+            <p>These switches call <code>Amo.glass.configure()</code>, the same global defaults a <code>LiquidGlassProvider</code> sets.</p>
+          </div>
+          <div class="lab glass-panel amo-glass gl-thick">
+            <div class="lab__grid">
+              <div class="lab__field" id="f-theme">Theme
+                <div class="glass-seg amo-glass gl-sm" role="radiogroup" aria-labelledby="f-theme">
+                  <span class="glass-seg__droplet amo-glass" aria-hidden="true"></span>
+                  <label class="glass-seg__item"><input type="radio" name="theme" value="auto" checked /><span>Auto</span></label>
+                  <label class="glass-seg__item"><input type="radio" name="theme" value="light" /><span>Light</span></label>
+                  <label class="glass-seg__item"><input type="radio" name="theme" value="dark" /><span>Dark</span></label>
+                </div>
+              </div>
+              <div class="lab__field" id="f-tier">Quality tier
+                <div class="glass-seg amo-glass gl-sm" role="radiogroup" aria-labelledby="f-tier">
+                  <span class="glass-seg__droplet amo-glass" aria-hidden="true"></span>
+                  <label class="glass-seg__item"><input type="radio" name="tier" value="auto" checked /><span>Auto</span></label>
+                  <label class="glass-seg__item"><input type="radio" name="tier" value="ultra" /><span>Ultra</span></label>
+                  <label class="glass-seg__item"><input type="radio" name="tier" value="high" /><span>High</span></label>
+                  <label class="glass-seg__item"><input type="radio" name="tier" value="medium" /><span>Med</span></label>
+                  <label class="glass-seg__item"><input type="radio" name="tier" value="low" /><span>Low</span></label>
+                </div>
+              </div>
+              <div class="lab__field" id="f-light">Light source
+                <div class="glass-seg amo-glass gl-sm" role="radiogroup" aria-labelledby="f-light">
+                  <span class="glass-seg__droplet amo-glass" aria-hidden="true"></span>
+                  <label class="glass-seg__item"><input type="radio" name="light" value="auto" checked /><span>Auto</span></label>
+                  <label class="glass-seg__item"><input type="radio" name="light" value="pointer" /><span>Pointer</span></label>
+                  <label class="glass-seg__item"><input type="radio" name="light" value="tilt" /><span>Tilt</span></label>
+                  <label class="glass-seg__item"><input type="radio" name="light" value="drift" /><span>Drift</span></label>
+                </div>
+              </div>
+              <div class="lab__field">Accessibility
+                <label class="glass-switch gl-sm"><input class="glass-switch__input" type="checkbox" role="switch" id="opt-rt" /><span class="glass-switch__track" aria-hidden="true"><span class="glass-switch__knob amo-glass" data-glass-lens></span></span><span class="glass-switch__label">Reduce transparency</span></label>
+                <label class="glass-switch gl-sm"><input class="glass-switch__input" type="checkbox" role="switch" id="opt-pause" /><span class="glass-switch__track" aria-hidden="true"><span class="glass-switch__knob amo-glass" data-glass-lens></span></span><span class="glass-switch__label">Pause backgrounds</span></label>
+              </div>
+            </div>
+            <p class="lab__note" id="lab-note" aria-live="polite"></p>
+          </div>
+        </section>
+
+        <!-- ================================================= material -->
+        <section class="doc" id="material" aria-labelledby="h-material">
+          <div class="doc__head">
+            <p class="doc__kicker">Material</p>
+            <h2 id="h-material">LiquidGlass: <code>.amo-glass</code></h2>
+            <p>One primitive, four layers: refraction at the rim (an SVG displacement map generated from the element's own size and radius), light frost and tint, a rim and specular highlight that follow the light, and layered depth. Every component below is built from it. Drag the sliders.</p>
+          </div>
+          <div class="doc__stage scene is-tall" id="material-stage">
+            <span class="blob" style="--c:#ffffff;--d:180px;left:12%;top:10%;--t:11s"></span>
+            <p class="scene-type" style="left:4%;top:12%;font-size:clamp(3rem,10vw,7.5rem)">Refract.<br />Reflect.</p>
+            <template>
+<div class="amo-glass gl-regular" style="width:min(300px,80vw);height:180px;display:grid;place-items:center;font-weight:700">regular</div>
+<div class="amo-glass gl-clear" style="width:180px;height:180px;border-radius:50%;display:grid;place-items:center;font-weight:700">clear</div>
+<div class="amo-glass gl-thick" style="width:180px;height:180px;display:grid;place-items:center;font-weight:700">thick</div>
+<div class="amo-glass gl-tinted" style="width:140px;height:140px;border-radius:40px;display:grid;place-items:center;font-weight:700">tinted</div>
+<div class="amo-glass gl-dark" style="width:140px;height:140px;border-radius:40px;display:grid;place-items:center;font-weight:700">dark</div>
+            </template>
+          </div>
+          <div class="lab glass-panel amo-glass" aria-label="Material controls">
+            <div class="lab__grid" id="material-lab">
+              <label class="lab__field">Refraction <span class="glass-slider"><span class="glass-slider__track" aria-hidden="true"><span class="glass-slider__fill"></span></span><span class="glass-slider__thumb amo-glass" data-glass-lens aria-hidden="true"></span><input class="glass-slider__input" type="range" min="0" max="1" step="0.05" value="0.6" data-var="--amo-glass-refraction" /></span></label>
+              <label class="lab__field">Dispersion (ultra) <span class="glass-slider"><span class="glass-slider__track" aria-hidden="true"><span class="glass-slider__fill"></span></span><span class="glass-slider__thumb amo-glass" data-glass-lens aria-hidden="true"></span><input class="glass-slider__input" type="range" min="0" max="1" step="0.1" value="0.4" data-var="--amo-glass-dispersion" /></span></label>
+              <label class="lab__field">Blur <span class="glass-slider"><span class="glass-slider__track" aria-hidden="true"><span class="glass-slider__fill"></span></span><span class="glass-slider__thumb amo-glass" data-glass-lens aria-hidden="true"></span><input class="glass-slider__input" type="range" min="0" max="12" step="0.5" value="4" data-var="--amo-glass-blur" data-unit="px" /></span></label>
+              <label class="lab__field">Tint opacity <span class="glass-slider"><span class="glass-slider__track" aria-hidden="true"><span class="glass-slider__fill"></span></span><span class="glass-slider__thumb amo-glass" data-glass-lens aria-hidden="true"></span><input class="glass-slider__input" type="range" min="0" max="0.8" step="0.02" value="0.18" data-var="--amo-glass-tint-opacity" /></span></label>
+              <label class="lab__field">Rim <span class="glass-slider"><span class="glass-slider__track" aria-hidden="true"><span class="glass-slider__fill"></span></span><span class="glass-slider__thumb amo-glass" data-glass-lens aria-hidden="true"></span><input class="glass-slider__input" type="range" min="0" max="1" step="0.05" value="0.75" data-var="--amo-glass-rim-opacity" /></span></label>
+              <label class="lab__field">Highlight <span class="glass-slider"><span class="glass-slider__track" aria-hidden="true"><span class="glass-slider__fill"></span></span><span class="glass-slider__thumb amo-glass" data-glass-lens aria-hidden="true"></span><input class="glass-slider__input" type="range" min="0" max="1" step="0.05" value="0.5" data-var="--amo-glass-highlight-intensity" /></span></label>
+              <label class="lab__field">Elevation <span class="glass-slider"><span class="glass-slider__track" aria-hidden="true"><span class="glass-slider__fill"></span></span><span class="glass-slider__thumb amo-glass" data-glass-lens aria-hidden="true"></span><input class="glass-slider__input" type="range" min="0" max="4" step="1" value="2" data-var="--amo-glass-elevation" /></span></label>
+            </div>
+          </div>
+          <div class="doc__body">
+            <div class="props-wrap">
+              <table class="props">
+                <caption>CSS custom properties (any element or ancestor)</caption>
+                <thead><tr><th>Property</th><th>Default</th><th>What it does</th></tr></thead>
+                <tbody>
+                  <tr><td><code>--amo-glass-refraction</code></td><td>0.6</td><td>0 to 1. Rim lensing strength (ultra / high tiers).</td></tr>
+                  <tr><td><code>--amo-glass-dispersion</code></td><td>0.4</td><td>0 to 1. Red / blue split at the rim, up to ~2.5px (ultra).</td></tr>
+                  <tr><td><code>--amo-glass-blur</code></td><td>4px</td><td>Frost. Keep it light: 0 to 8px.</td></tr>
+                  <tr><td><code>--amo-glass-saturation</code></td><td>180%</td><td>Colour boost of what shows through.</td></tr>
+                  <tr><td><code>--amo-glass-tint</code> / <code>-tint-opacity</code></td><td>#fff / 0.18</td><td>Tint colour and strength; dark theme switches them.</td></tr>
+                  <tr><td><code>--amo-glass-rim-opacity</code></td><td>0.75</td><td>Rim stroke and inner glow.</td></tr>
+                  <tr><td><code>--amo-glass-highlight-intensity</code></td><td>0.5</td><td>Specular sheen and caustic.</td></tr>
+                  <tr><td><code>--amo-glass-radius</code></td><td>28px</td><td>Corner radius; the refraction map follows it.</td></tr>
+                  <tr><td><code>--amo-glass-elevation</code></td><td>2</td><td>0 to 4. Layered outer shadow.</td></tr>
+                  <tr><td><code>--amo-glass-light-x</code> / <code>-y</code></td><td>30% / 12%</td><td>Where the light falls. Set by the engine; set them yourself for a fixed light.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="props-wrap">
+              <table class="props">
+                <caption>Classes and attributes</caption>
+                <thead><tr><th>Name</th><th>Effect</th></tr></thead>
+                <tbody>
+                  <tr><td><code>.gl-clear</code> <code>.gl-regular</code> <code>.gl-thick</code> <code>.gl-tinted</code> <code>.gl-dark</code></td><td>Presets</td></tr>
+                  <tr><td><code>data-glass-light</code></td><td><code>pointer</code>, <code>tilt</code>, <code>drift</code>, <code>static</code>, <code>none</code> for this element</td></tr>
+                  <tr><td><code>data-glass-press</code></td><td>Press squish on any element (on by default for buttons and links)</td></tr>
+                  <tr><td><code>data-glass-adaptive</code></td><td>Samples what is behind and switches ink and tint for contrast</td></tr>
+                  <tr><td><code>data-glass-lens</code></td><td>Bends across the whole element (knobs, thumbs) instead of only the rim</td></tr>
+                  <tr><td><code>data-glass-tier</code></td><td>Ask for a lower tier for this subtree</td></tr>
+                  <tr><td><code>data-glass-theme</code></td><td><code>light</code> or <code>dark</code> on any ancestor</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="dos">
+              <div class="do"><h3>Do</h3><ul><li>Put glass over rich, moving content: photos, gradients, maps.</li><li>Use glass for controls that float above content (bars, buttons, sheets).</li><li>Turn on <code>data-glass-adaptive</code> for text-bearing glass over unknown backgrounds.</li></ul></div>
+              <div class="dont"><h3>Don't</h3><ul><li>Stack glass on glass on glass; one layer of glass is clearer.</li><li>Use glass for long-form reading surfaces: use <code>.gl-thick</code> or a solid surface.</li><li>Animate <code>opacity</code> on an ancestor of glass: it hides the backdrop.</li></ul></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================= merge -->
+        <section class="doc" id="merge" aria-labelledby="h-merge">
+          <div class="doc__head">
+            <p class="doc__kicker">Material</p>
+            <h2 id="h-merge">Merging droplets: <code>.glass-merge</code></h2>
+            <p>Glass items inside a <code>.glass-merge</code> fuse like droplets when they come close: a goo filter (blur → alpha threshold) draws their shared tint and rim, the items keep their own refraction and light on top. Drag the drops into each other (ultra tier).</p>
+          </div>
+          <div class="doc__stage scene scene--sea is-tall">
+            <p class="scene-type" style="right:4%;bottom:6%;font-size:clamp(3rem,9vw,6.5rem);text-align:right">Merge<br />&amp; split</p>
+            <template>
+<div class="glass-merge" style="width:min(100%,560px);height:300px">
+  <div class="amo-glass" data-glass-drag style="position:absolute;left:30px;top:40px;width:120px;height:120px;border-radius:50%"></div>
+  <div class="amo-glass" data-glass-drag style="position:absolute;left:190px;top:120px;width:84px;height:84px;border-radius:50%"></div>
+  <div class="amo-glass" data-glass-drag style="position:absolute;left:330px;top:70px;width:170px;height:64px;border-radius:999px"></div>
+</div>
+            </template>
+          </div>
+          <div class="doc__body">
+            <div class="props-wrap"><table class="props"><caption>Options</caption><thead><tr><th>Name</th><th>Effect</th></tr></thead><tbody>
+              <tr><td><code>.glass-merge</code></td><td>Container. Direct <code>.amo-glass</code> children (or <code>[data-glass-merge-item]</code>) merge.</td></tr>
+              <tr><td><code>data-glass-drag</code></td><td>Draggable droplet with momentum and rubber-banding at the edges.</td></tr>
+              <tr><td>Tier</td><td>Merging draws in <span class="tier tier--ultra">ultra</span>; other tiers keep separate glass.</td></tr>
+            </tbody></table></div>
+            <div class="dos"><div class="do"><h3>Do</h3><ul><li>Use it for things that belong together: a tab bar and its search button, toolbar groups.</li></ul></div><div class="dont"><h3>Don't</h3><ul><li>Put a whole page in one merge container: each item is mirrored every frame while it moves.</li></ul></div></div>
+          </div>
+        </section>
+
+        <!-- ================================================= button + fab -->
+        <section class="doc" id="button" aria-labelledby="h-button">
+          <div class="doc__head">
+            <p class="doc__kicker">Controls</p>
+            <h2 id="h-button">GlassButton &amp; GlassFAB</h2>
+            <p>Press and hold: the button squishes toward your finger, stretches along the press axis, brightens and refracts harder, then springs back with a small overshoot. Space and Enter do the same from the keyboard.</p>
+          </div>
+          <div class="doc__stage scene scene--sunset">
+            <template>
+<button class="glass-btn amo-glass gl-filled gl-pill" type="button">Filled</button>
+<button class="glass-btn amo-glass gl-pill" type="button">Regular</button>
+<button class="glass-btn amo-glass gl-clear gl-pill" type="button">Clear</button>
+<button class="glass-btn amo-glass" type="button"><svg class="i"><use href="#i-share" /></svg>Share</button>
+<button class="glass-btn amo-glass gl-icon" type="button" aria-label="Favourite"><svg class="i"><use href="#i-heart" /></svg></button>
+<button class="glass-btn amo-glass gl-pill gl-sm" type="button">Small</button>
+<button class="glass-btn amo-glass gl-pill gl-lg" type="button">Large</button>
+<button class="glass-fab amo-glass gl-tinted gl-static" type="button"><svg class="i"><use href="#i-plus" /></svg><span class="glass-fab__label">New note</span></button>
+            </template>
+          </div>
+          <div class="doc__body">
+            <div class="props-wrap"><table class="props"><caption>Classes</caption><thead><tr><th>Class</th><th>Effect</th></tr></thead><tbody>
+              <tr><td><code>.glass-btn.amo-glass</code></td><td>Rounded-rect glass button, 44px tall</td></tr>
+              <tr><td><code>.gl-filled</code> / <code>.gl-clear</code></td><td>Accent-filled / clear glass</td></tr>
+              <tr><td><code>.gl-pill</code> / <code>.gl-icon</code></td><td>Capsule / circle (icon only: needs <code>aria-label</code>)</td></tr>
+              <tr><td><code>.gl-sm</code> / <code>.gl-lg</code></td><td>34 / 54px (sm grows to 44px on touch screens)</td></tr>
+              <tr><td><code>.glass-fab</code> + <code>data-glass-fab-scroll</code></td><td>Floating action button, safe-area aware; the label tucks away on scroll down</td></tr>
+              <tr><td><code>--amo-glass-accent</code></td><td>Fill colour of <code>.gl-filled</code> / <code>.gl-tinted</code></td></tr>
+            </tbody></table></div>
+            <div class="dos"><div class="do"><h3>Do</h3><ul><li>Use real <code>&lt;button&gt;</code> / <code>&lt;a&gt;</code> elements.</li><li>Keep one filled button per view.</li></ul></div><div class="dont"><h3>Don't</h3><ul><li>Put clear glass buttons over busy text: use regular or filled.</li></ul></div></div>
+          </div>
+        </section>
+
+        <!-- ================================================= switch -->
+        <section class="doc" id="switch" aria-labelledby="h-switch">
+          <div class="doc__head">
+            <p class="doc__kicker">Controls</p>
+            <h2 id="h-switch">GlassToggle: <code>.glass-switch</code></h2>
+            <p>A native checkbox with <code>role="switch"</code>. Grab the knob: it turns into a clear lens that magnifies the track under it, follows your finger with rubber-banding at the ends, and settles on release.</p>
+          </div>
+          <div class="doc__stage scene">
+            <template>
+<label class="glass-switch">
+  <input class="glass-switch__input" type="checkbox" role="switch" checked />
+  <span class="glass-switch__track" aria-hidden="true"><span class="glass-switch__knob amo-glass" data-glass-lens></span></span>
+  <span class="glass-switch__label">Wi-Fi</span>
+</label>
+<label class="glass-switch">
+  <input class="glass-switch__input" type="checkbox" role="switch" />
+  <span class="glass-switch__track" aria-hidden="true"><span class="glass-switch__knob amo-glass" data-glass-lens></span></span>
+  <span class="glass-switch__label">Bluetooth</span>
+</label>
+<label class="glass-switch gl-lg" style="--sw-on:#ff9f0a">
+  <input class="glass-switch__input" type="checkbox" role="switch" checked />
+  <span class="glass-switch__track" aria-hidden="true"><span class="glass-switch__knob amo-glass" data-glass-lens></span></span>
+  <span class="glass-switch__label">Large</span>
+</label>
+            </template>
+          </div>
+          <div class="doc__body">
+            <div class="props-wrap"><table class="props"><caption>Options</caption><thead><tr><th>Name</th><th>Effect</th></tr></thead><tbody>
+              <tr><td><code>--sw-w</code> / <code>--sw-h</code></td><td>Track size (64 × 28)</td></tr>
+              <tr><td><code>--sw-on</code></td><td>On colour</td></tr>
+              <tr><td><code>.gl-sm</code> / <code>.gl-lg</code></td><td>Sizes</td></tr>
+              <tr><td>Events</td><td>Native <code>input</code> / <code>change</code> on the checkbox</td></tr>
+            </tbody></table></div>
+            <div class="dos"><div class="do"><h3>Do</h3><ul><li>Label every switch; the label is clickable.</li></ul></div><div class="dont"><h3>Don't</h3><ul><li>Use a switch for an action that needs a confirm step: use a button.</li></ul></div></div>
+          </div>
+        </section>
+
+        <!-- ================================================= slider -->
+        <section class="doc" id="slider" aria-labelledby="h-slider">
+          <div class="doc__head">
+            <p class="doc__kicker">Controls</p>
+            <h2 id="h-slider">GlassSlider: <code>.glass-slider</code></h2>
+            <p>A native range input underneath (keyboard, screen readers, touch). While you drag, the thumb becomes a lens over the track; pull past either end and it rubber-bands, then springs back.</p>
+          </div>
+          <div class="doc__stage scene scene--candy is-col">
+            <template>
+<div class="glass-slider" style="width:min(360px,80vw)">
+  <span class="glass-slider__track" aria-hidden="true"><span class="glass-slider__fill"></span></span>
+  <span class="glass-slider__thumb amo-glass" data-glass-lens aria-hidden="true"></span>
+  <input class="glass-slider__input" type="range" min="0" max="100" value="40" aria-label="Volume" />
+</div>
+<div class="glass-slider" style="width:min(360px,80vw);--slider-fill:#ff375f">
+  <span class="glass-slider__track" aria-hidden="true"><span class="glass-slider__fill"></span></span>
+  <span class="glass-slider__thumb amo-glass" data-glass-lens aria-hidden="true"></span>
+  <input class="glass-slider__input" type="range" min="0" max="10" step="1" value="7" aria-label="Brightness" />
+</div>
+            </template>
+          </div>
+          <div class="doc__body">
+            <div class="props-wrap"><table class="props"><caption>Options</caption><thead><tr><th>Name</th><th>Effect</th></tr></thead><tbody>
+              <tr><td><code>min</code> <code>max</code> <code>step</code> <code>value</code></td><td>On the input, as usual</td></tr>
+              <tr><td><code>--slider-fill</code></td><td>Fill colour</td></tr>
+              <tr><td><code>--thumb-w</code> / <code>--thumb-h</code> / <code>--track-h</code></td><td>Geometry</td></tr>
+            </tbody></table></div>
+            <div class="dos"><div class="do"><h3>Do</h3><ul><li>Give the input an <code>aria-label</code> or a <code>&lt;label&gt;</code>.</li></ul></div><div class="dont"><h3>Don't</h3><ul><li>Hide the current value when precision matters: show it next to the slider.</li></ul></div></div>
+          </div>
+        </section>
+
+        <!-- ================================================= segmented -->
+        <section class="doc" id="segmented" aria-labelledby="h-seg">
+          <div class="doc__head">
+            <p class="doc__kicker">Controls</p>
+            <h2 id="h-seg">GlassSegmentedControl: <code>.glass-seg</code></h2>
+            <p>Radio inputs with a glass droplet that flows to the selection on a spring, stretching with its speed. Drag across it: the droplet swells into a lens and follows you, then snaps to the nearest option (momentum included). Arrow keys work natively.</p>
+          </div>
+          <div class="doc__stage scene scene--sunset is-col">
+            <template>
+<div class="glass-seg amo-glass" role="radiogroup" aria-label="Range">
+  <span class="glass-seg__droplet amo-glass" aria-hidden="true"></span>
+  <label class="glass-seg__item"><input type="radio" name="range" checked /><span>Day</span></label>
+  <label class="glass-seg__item"><input type="radio" name="range" /><span>Week</span></label>
+  <label class="glass-seg__item"><input type="radio" name="range" /><span>Month</span></label>
+  <label class="glass-seg__item"><input type="radio" name="range" /><span>Year</span></label>
+</div>
+<div class="glass-seg amo-glass gl-lg" role="radiogroup" aria-label="Layout">
+  <span class="glass-seg__droplet amo-glass" aria-hidden="true"></span>
+  <label class="glass-seg__item"><input type="radio" name="layout" checked aria-label="Grid" /><svg class="i"><use href="#i-grid" /></svg></label>
+  <label class="glass-seg__item"><input type="radio" name="layout" aria-label="List" /><svg class="i"><use href="#i-list" /></svg></label>
+  <label class="glass-seg__item"><input type="radio" name="layout" aria-label="Map" /><svg class="i"><use href="#i-map" /></svg></label>
+</div>
+            </template>
+          </div>
+          <div class="doc__body">
+            <div class="props-wrap"><table class="props"><caption>Options</caption><thead><tr><th>Name</th><th>Effect</th></tr></thead><tbody>
+              <tr><td><code>.gl-sm</code> / <code>.gl-lg</code> / <code>.gl-vertical</code></td><td>Sizes, vertical stack</td></tr>
+              <tr><td>Events</td><td>Native <code>change</code>; set <code>checked</code> from code and dispatch <code>amo:sync</code> on the group</td></tr>
+              <tr><td>No script</td><td>The checked option gets a plain highlight</td></tr>
+            </tbody></table></div>
+            <div class="dos"><div class="do"><h3>Do</h3><ul><li>Keep it to 2–5 short options.</li></ul></div><div class="dont"><h3>Don't</h3><ul><li>Use it for navigation between pages: use tabs or a tab bar.</li></ul></div></div>
+          </div>
+        </section>
+
+        <!-- ================================================= search -->
+        <section class="doc" id="search" aria-labelledby="h-search">
+          <div class="doc__head">
+            <p class="doc__kicker">Controls</p>
+            <h2 id="h-search">GlassSearchBar: <code>.glass-search</code></h2>
+            <p>An icon button that morphs (FLIP: position, size and corner radius on one spring) into a search field. Escape, or leaving it empty, folds it back into the button.</p>
+          </div>
+          <div class="doc__stage scene scene--sea">
+            <template>
+<div class="glass-search" style="--glass-search-w:min(300px,80vw)">
+  <button class="glass-search__toggle glass-btn amo-glass gl-icon" type="button" aria-label="Search" aria-expanded="false" aria-controls="demo-search"><svg class="i"><use href="#i-search" /></svg></button>
+  <div class="glass-search__field amo-glass" hidden>
+    <svg class="i" aria-hidden="true"><use href="#i-search" /></svg>
+    <input id="demo-search" type="search" placeholder="Search" aria-label="Search" />
+    <button class="glass-search__clear" type="button" aria-label="Clear search"><svg class="i"><use href="#i-close" /></svg></button>
+  </div>
+</div>
+<div class="glass-search gl-inline" style="width:min(300px,80vw)">
+  <div class="glass-search__field amo-glass"><svg class="i" aria-hidden="true"><use href="#i-search" /></svg><input type="search" placeholder="Always open (.gl-inline)" aria-label="Search" /></div>
+</div>
+            </template>
+          </div>
+          <div class="doc__body">
+            <div class="props-wrap"><table class="props"><caption>Options</caption><thead><tr><th>Name</th><th>Effect</th></tr></thead><tbody>
+              <tr><td><code>--glass-search-w</code></td><td>Open width (it grows toward the start edge)</td></tr>
+              <tr><td><code>.gl-inline</code></td><td>Always-open field, no toggle</td></tr>
+              <tr><td>Events</td><td><code>amo:search-open</code></td></tr>
+            </tbody></table></div>
+            <div class="dos"><div class="do"><h3>Do</h3><ul><li>Point <code>aria-controls</code> at the input.</li></ul></div><div class="dont"><h3>Don't</h3><ul><li>Collapse a field that has a query in it.</li></ul></div></div>
+          </div>
+        </section>
+
+        <!-- ================================================= stepper, checkbox, chips -->
+        <section class="doc" id="stepper" aria-labelledby="h-stepper">
+          <div class="doc__head">
+            <p class="doc__kicker">Controls</p>
+            <h2 id="h-stepper">GlassStepper, GlassCheckbox, GlassChip</h2>
+            <p>The value bounces in from the side it came from and nudges at the limits; arrow keys, Home and End work on the group. Chips toggle with <code>aria-pressed</code>; tags collapse away when removed and hand focus to the next one.</p>
+          </div>
+          <div class="doc__stage scene">
+            <template>
+<div class="glass-stepper amo-glass" role="group" aria-label="Guests" data-min="1" data-max="9">
+  <button class="glass-stepper__btn" type="button" data-glass-step="-1" aria-label="Fewer guests">&minus;</button>
+  <output class="glass-stepper__value" aria-live="polite">2</output>
+  <button class="glass-stepper__btn" type="button" data-glass-step="1" aria-label="More guests">+</button>
+</div>
+<label class="glass-check"><input type="checkbox" checked /><span class="glass-check__box amo-glass" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg></span>Remember me</label>
+<button class="glass-chip amo-glass" type="button" aria-pressed="true"><svg class="i"><use href="#i-flame" /></svg>Popular</button>
+<button class="glass-chip amo-glass" type="button" aria-pressed="false">Nearby</button>
+<span class="glass-chip amo-glass gl-tag">Design<button class="glass-chip__remove" type="button" aria-label="Remove Design"><svg class="i" style="width:14px;height:14px"><use href="#i-close" /></svg></button></span>
+<span class="glass-chip amo-glass gl-tag">Motion<button class="glass-chip__remove" type="button" aria-label="Remove Motion"><svg class="i" style="width:14px;height:14px"><use href="#i-close" /></svg></button></span>
+            </template>
+          </div>
+          <div class="doc__body">
+            <div class="props-wrap"><table class="props"><caption>Options</caption><thead><tr><th>Name</th><th>Effect</th></tr></thead><tbody>
+              <tr><td><code>data-min</code> <code>data-max</code> <code>data-step</code></td><td>Stepper bounds; fires <code>change</code> with <code>detail.value</code></td></tr>
+              <tr><td><code>.glass-check</code></td><td>Native checkbox, glass box, drawn check</td></tr>
+              <tr><td><code>.glass-chip[aria-pressed]</code></td><td>Filter chip; <code>.gl-tag</code> + <code>.glass-chip__remove</code> fires <code>amo:remove</code></td></tr>
+            </tbody></table></div>
+            <div class="dos"><div class="do"><h3>Do</h3><ul><li>Name the remove button with the tag ("Remove Design").</li></ul></div><div class="dont"><h3>Don't</h3><ul><li>Use a stepper for large ranges: use a slider or a field.</li></ul></div></div>
+          </div>
+        </section>
+
+        <!-- ================================================= header -->
+        <section class="doc" id="header" aria-labelledby="h-header">
+          <div class="doc__head">
+            <p class="doc__kicker">Navigation</p>
+            <h2 id="h-header">GlassHeader: <code>.glass-header</code></h2>
+            <p>The header at the top of this page. A floating pill that shrinks and turns more transparent when you scroll down and expands when you scroll up (distance + velocity threshold, no jitter). A glass indicator flows under the hovered or current link. Below 820px of its own width (a container query) the links fold into a hamburger that morphs into a full menu sheet.</p>
+          </div>
+          <div class="doc__stage scene scene--paper" style="color:#111">
+            <template>
+<header class="glass-header gl-static" style="width:100%">
+  <div class="glass-header__bar amo-glass">
+    <a class="glass-header__brand" href="#header">Northwind</a>
+    <nav class="glass-header__nav" aria-label="Demo">
+      <span class="glass-header__indicator amo-glass" aria-hidden="true"></span>
+      <a href="#header" aria-current="page">Product</a><a href="#header">Pricing</a><a href="#header">Docs</a>
+    </nav>
+    <a class="glass-btn amo-glass gl-filled gl-pill gl-sm glass-header__cta" href="#header">Sign up</a>
+    <button class="glass-btn amo-glass gl-icon glass-header__burger" type="button" aria-expanded="false" aria-controls="demo-menu" aria-label="Open menu"><span class="glass-burger" aria-hidden="true"></span></button>
+  </div>
+  <dialog class="glass-header__menu amo-glass gl-thick" id="demo-menu" aria-label="Menu">
+    <nav aria-label="Demo"><a href="#header">Product</a><a href="#header">Pricing</a><a href="#header">Docs</a></nav>
+  </dialog>
+</header>
+            </template>
+          </div>
+          <div class="doc__body">
+            <div class="props-wrap"><table class="props"><caption>Options</caption><thead><tr><th>Name</th><th>Effect</th></tr></thead><tbody>
+              <tr><td><code>.glass-header</code></td><td>Fixed, safe-area aware; <code>.gl-static</code> to place it in flow</td></tr>
+              <tr><td><code>data-glass-hide</code></td><td>Also slide out of view on scroll down</td></tr>
+              <tr><td><code>data-glass-scroller</code></td><td>Selector of a scroll container (default: the window)</td></tr>
+              <tr><td><code>--glass-scroll</code></td><td>0 → 1 over the first 120px of scroll, for your own styles</td></tr>
+            </tbody></table></div>
+            <div class="dos"><div class="do"><h3>Do</h3><ul><li>Mark the current link with <code>aria-current="page"</code>.</li><li>Use <code>data-glass-adaptive</code> on the bar so text stays readable over any hero.</li></ul></div><div class="dont"><h3>Don't</h3><ul><li>Put more than ~6 links in the bar.</li></ul></div></div>
+          </div>
+        </section>
+
+        <!-- ================================================= tab bar -->
+        <section class="doc" id="tabbar" aria-labelledby="h-tabbar">
+          <div class="doc__head">
+            <p class="doc__kicker">Navigation</p>
+            <h2 id="h-tabbar">GlassAppDock / TabBar: <code>.glass-tabbar</code></h2>
+            <p>Floating, inset tab bar with a liquid selection droplet you can tap or drag. With <code>data-glass-minimize</code> it shrinks to the current tab on scroll down, and the detached search button glides over and merges with it.</p>
+          </div>
+          <div class="doc__stage scene scene--candy is-tall is-col">
+            <template>
+<div class="glass-tabbar glass-merge gl-static" id="demo-tabbar">
+  <div class="glass-tabbar__bar amo-glass" role="tablist" aria-label="Sections">
+    <span class="glass-tabbar__droplet amo-glass" aria-hidden="true"></span>
+    <button class="glass-tabbar__tab" role="tab" aria-selected="true" type="button"><svg class="i"><use href="#i-home" /></svg><span>Home</span></button>
+    <button class="glass-tabbar__tab" role="tab" aria-selected="false" type="button"><svg class="i"><use href="#i-compass" /></svg><span>Explore</span></button>
+    <button class="glass-tabbar__tab" role="tab" aria-selected="false" type="button"><svg class="i"><use href="#i-music" /></svg><span>Library</span></button>
+    <button class="glass-tabbar__tab" role="tab" aria-selected="false" type="button"><svg class="i"><use href="#i-user" /></svg><span>Profile</span></button>
+  </div>
+  <button class="glass-tabbar__accessory amo-glass" type="button" aria-label="Search"><svg class="i"><use href="#i-search" /></svg></button>
+</div>
+<button class="glass-btn amo-glass gl-pill gl-sm" type="button" id="demo-minimize" aria-pressed="false">Minimize (as on scroll)</button>
+            </template>
+          </div>
+          <div class="doc__body">
+            <div class="props-wrap"><table class="props"><caption>Options</caption><thead><tr><th>Name</th><th>Effect</th></tr></thead><tbody>
+              <tr><td><code>role="tablist"</code> / <code>role="tab"</code></td><td>Arrow keys, Home, End; <code>aria-controls</code> panels are shown and hidden for you</td></tr>
+              <tr><td><code>data-glass-minimize</code></td><td>Minimise on scroll down (with <code>data-glass-scroller</code> for a container)</td></tr>
+              <tr><td><code>.glass-merge</code></td><td>Lets the bar and the accessory merge</td></tr>
+              <tr><td>Events</td><td><code>amo:select</code> (<code>detail.index</code>), <code>amo:minimize</code></td></tr>
+            </tbody></table></div>
+            <div class="dos"><div class="do"><h3>Do</h3><ul><li>3–5 tabs, each with an icon and a short label.</li></ul></div><div class="dont"><h3>Don't</h3><ul><li>Put actions in tabs; put them in the accessory or a FAB.</li></ul></div></div>
+          </div>
+        </section>
+
+        <!-- ================================================= dock -->
+        <section class="doc" id="dock" aria-labelledby="h-dock">
+          <div class="doc__head">
+            <p class="doc__kicker">Navigation</p>
+            <h2 id="h-dock">GlassWebsiteDock: <code>.glass-dock</code></h2>
+            <p>A glass shelf with icons that magnify on a smooth curve around the pointer (or keyboard focus), bounce when clicked, and show labels. <code>.gl-vertical</code> puts it on a side.</p>
+          </div>
+          <div class="doc__stage scene scene--sunset is-tall" style="align-items:flex-end">
+            <template>
+<nav class="glass-dock" aria-label="Apps">
+  <div class="glass-dock__shelf amo-glass" aria-hidden="true"></div>
+  <ul class="glass-dock__list">
+    <li><a class="glass-dock__item is-running" href="#dock" style="--c1:#5ac8fa;--c2:#0a64ff"><span class="glass-dock__icon"><svg class="i"><use href="#i-compass" /></svg></span><span class="glass-dock__label">Browser</span></a></li>
+    <li><a class="glass-dock__item" href="#dock" style="--c1:#7ef07e;--c2:#12a150"><span class="glass-dock__icon"><svg class="i"><use href="#i-chat" /></svg></span><span class="glass-dock__label">Messages</span></a></li>
+    <li><a class="glass-dock__item" href="#dock" style="--c1:#ff8a8a;--c2:#e5484d"><span class="glass-dock__icon"><svg class="i"><use href="#i-music" /></svg></span><span class="glass-dock__label">Music</span></a></li>
+    <li><a class="glass-dock__item" href="#dock" style="--c1:#ffd36b;--c2:#ff9f0a"><span class="glass-dock__icon"><svg class="i"><use href="#i-note" /></svg></span><span class="glass-dock__label">Notes</span></a></li>
+    <li><a class="glass-dock__item" href="#dock" style="--c1:#c29bff;--c2:#7b3dff"><span class="glass-dock__icon"><svg class="i"><use href="#i-photo" /></svg></span><span class="glass-dock__label">Photos</span></a></li>
+    <li><a class="glass-dock__item" href="#dock" style="--c1:#8fe9ff;--c2:#13a38f"><span class="glass-dock__icon"><svg class="i"><use href="#i-map" /></svg></span><span class="glass-dock__label">Maps</span></a></li>
+    <li class="glass-dock__sep" aria-hidden="true"></li>
+    <li><a class="glass-dock__item" href="#dock" style="--c1:#d0d4dc;--c2:#7b8190"><span class="glass-dock__icon"><svg class="i"><use href="#i-settings" /></svg></span><span class="glass-dock__label">Settings</span></a></li>
+  </ul>
+</nav>
+            </template>
+          </div>
+          <div class="doc__body">
+            <div class="props-wrap"><table class="props"><caption>Options</caption><thead><tr><th>Name</th><th>Effect</th></tr></thead><tbody>
+              <tr><td><code>--glass-dock-size</code></td><td>Icon size (52px; 44px on small screens)</td></tr>
+              <tr><td><code>data-glass-magnify</code></td><td>Peak scale (1.65)</td></tr>
+              <tr><td><code>.is-fixed</code> / <code>.gl-vertical</code></td><td>Pin to the bottom of the window / vertical dock</td></tr>
+              <tr><td><code>.is-running</code></td><td>Running dot (added on click)</td></tr>
+            </tbody></table></div>
+            <div class="dos"><div class="do"><h3>Do</h3><ul><li>Name every item (the label doubles as its accessible name).</li></ul></div><div class="dont"><h3>Don't</h3><ul><li>Rely on magnification on touch screens: it only runs with a fine pointer.</li></ul></div></div>
+          </div>
+        </section>
+
+        <!-- ================================================= sidebar toolbar breadcrumb -->
+        <section class="doc" id="sidebar" aria-labelledby="h-sidebar">
+          <div class="doc__head">
+            <p class="doc__kicker">Navigation</p>
+            <h2 id="h-sidebar">GlassSidebar, GlassToolbar, GlassBreadcrumb</h2>
+            <p>The sidebar's current link sits on a glass droplet that slides between links (this page's own sidebar is one). Toolbars use a roving tab index: one Tab stop, arrow keys inside.</p>
+          </div>
+          <div class="doc__stage scene scene--sea">
+            <template>
+<nav class="glass-sidebar amo-glass" aria-label="Mail">
+  <span class="glass-sidebar__indicator amo-glass" aria-hidden="true"></span>
+  <a class="glass-sidebar__link" href="#sidebar" aria-current="page"><svg class="i"><use href="#i-mail" /></svg>Inbox</a>
+  <a class="glass-sidebar__link" href="#sidebar"><svg class="i"><use href="#i-star" /></svg>Starred</a>
+  <a class="glass-sidebar__link" href="#sidebar"><svg class="i"><use href="#i-folder" /></svg>Archive</a>
+  <a class="glass-sidebar__link" href="#sidebar"><svg class="i"><use href="#i-trash" /></svg>Trash</a>
+</nav>
+<div style="display:grid;gap:16px;justify-items:start">
+  <div class="glass-toolbar" role="toolbar" aria-label="Text formatting">
+    <div class="glass-toolbar__group amo-glass">
+      <button class="glass-toolbar__btn" type="button" aria-pressed="true" aria-label="Bold"><svg class="i"><use href="#i-bold" /></svg></button>
+      <button class="glass-toolbar__btn" type="button" aria-pressed="false" aria-label="Italic"><svg class="i"><use href="#i-italic" /></svg></button>
+      <button class="glass-toolbar__btn" type="button" aria-pressed="false" aria-label="Underline"><svg class="i"><use href="#i-underline" /></svg></button>
+    </div>
+    <div class="glass-toolbar__group amo-glass">
+      <button class="glass-toolbar__btn" type="button" aria-label="Align left"><svg class="i"><use href="#i-alignl" /></svg></button>
+      <button class="glass-toolbar__btn" type="button" aria-label="Align centre"><svg class="i"><use href="#i-alignc" /></svg></button>
+    </div>
+  </div>
+  <nav class="glass-breadcrumb amo-glass" aria-label="Breadcrumb">
+    <ol><li><a href="#sidebar">Home</a></li><li><a href="#sidebar">Projects</a></li><li><a href="#sidebar" aria-current="page">Liquid Glass</a></li></ol>
+  </nav>
+</div>
+            </template>
+          </div>
+          <div class="doc__body">
+            <div class="props-wrap"><table class="props"><caption>Options</caption><thead><tr><th>Name</th><th>Effect</th></tr></thead><tbody>
+              <tr><td><code>.glass-sidebar__link[aria-current]</code></td><td>Current link (set by click, or by you + <code>amo:sync</code>)</td></tr>
+              <tr><td><code>role="toolbar"</code></td><td>Roving focus; <code>aria-pressed</code> buttons toggle; <code>aria-orientation="vertical"</code></td></tr>
+              <tr><td><code>.glass-breadcrumb</code></td><td>Scrolls horizontally when it does not fit</td></tr>
+            </tbody></table></div>
+            <div class="dos"><div class="do"><h3>Do</h3><ul><li>Group related toolbar buttons into one glass group.</li></ul></div><div class="dont"><h3>Don't</h3><ul><li>Use a sidebar on phones: switch to the tab bar.</li></ul></div></div>
+          </div>
+        </section>
+
+        <!-- ================================================= card / panel -->
+        <section class="doc" id="card" aria-labelledby="h-card">
+          <div class="doc__head">
+            <p class="doc__kicker">Surfaces</p>
+            <h2 id="h-card">GlassCard &amp; GlassPanel</h2>
+            <p>Cards with <code>data-glass-tilt</code> lean toward the pointer on springs while the highlight follows it; children with <code>data-glass-depth</code> float in parallax. Panels are the quiet, flat version.</p>
+          </div>
+          <div class="doc__stage scene is-tall">
+            <p class="scene-type" style="left:5%;bottom:8%;font-size:clamp(3rem,10vw,7rem)">Depth</p>
+            <template>
+<article class="glass-card amo-glass" data-glass-tilt style="width:min(320px,82vw)">
+  <div data-glass-depth style="--glass-depth:14;font-size:2.2rem">&#127754;</div>
+  <h3 class="glass-card__title">Tilt card</h3>
+  <p class="glass-card__text">Move the pointer over me. The light and the content move with the glass.</p>
+</article>
+<section class="glass-panel amo-glass gl-thick" style="width:min(320px,82vw)" aria-label="Panel example">
+  <h3 class="glass-panel__title">Thick panel</h3>
+  <p class="glass-panel__text">For dense content: more frost and tint, less refraction, so text stays easy to read.</p>
+</section>
+            </template>
+          </div>
+          <div class="doc__body">
+            <div class="props-wrap"><table class="props"><caption>Options</caption><thead><tr><th>Name</th><th>Effect</th></tr></thead><tbody>
+              <tr><td><code>data-glass-tilt="8"</code></td><td>Max tilt in degrees (fine pointers; off with reduced motion)</td></tr>
+              <tr><td><code>data-glass-depth</code> + <code>--glass-depth</code></td><td>Parallax distance of a child</td></tr>
+              <tr><td>Container queries</td><td>Cards are <code>inline-size</code> containers for their content</td></tr>
+            </tbody></table></div>
+            <div class="dos"><div class="do"><h3>Do</h3><ul><li>Use <code>.gl-thick</code> for paragraphs of text.</li></ul></div><div class="dont"><h3>Don't</h3><ul><li>Make a grid of 30 tilting cards; tilt the one that matters.</li></ul></div></div>
+          </div>
+        </section>
+
+        <!-- ================================================= sheet -->
+        <section class="doc" id="sheet" aria-labelledby="h-sheet">
+          <div class="doc__head">
+            <p class="doc__kicker">Surfaces</p>
+            <h2 id="h-sheet">GlassSheet / BottomSheet: <code>.glass-sheet</code></h2>
+            <p>A modal <code>&lt;dialog&gt;</code> (focus trap, Escape) that rests at 25, 50 or 90% of the screen. Drag the handle: it rubber-bands past the top, snaps to the detent your flick carries it to, and dismisses when thrown down. The page behind scales back as it rises. The handle is a slider for the keyboard: arrows change the detent.</p>
+          </div>
+          <div class="doc__stage scene scene--sea">
+            <template>
+<button class="glass-btn amo-glass gl-filled gl-pill" type="button" data-glass-open="demo-sheet">Open sheet</button>
+<dialog class="glass-sheet amo-glass gl-thick" id="demo-sheet" aria-labelledby="demo-sheet-title" data-glass-detents="0.25 0.5 0.9" data-glass-detent="0.5">
+  <button class="glass-sheet__handle" type="button" aria-label="Sheet height"></button>
+  <div class="glass-sheet__header"><h2 id="demo-sheet-title">Nearby</h2><button class="glass-btn amo-glass gl-icon gl-sm" type="button" data-glass-close aria-label="Close"><svg class="i"><use href="#i-close" /></svg></button></div>
+  <div class="glass-sheet__body">
+    <p>Drag me up and down, or flick.</p>
+    <p>Coffee &middot; 2 min walk</p><p>Bookshop &middot; 5 min walk</p><p>Park &middot; 9 min walk</p><p>Museum &middot; 14 min walk</p><p>Harbour &middot; 21 min walk</p>
+  </div>
+</dialog>
+            </template>
+          </div>
+          <div class="doc__body">
+            <div class="props-wrap"><table class="props"><caption>Options</caption><thead><tr><th>Name</th><th>Effect</th></tr></thead><tbody>
+              <tr><td><code>data-glass-detents</code></td><td>Fractions of the viewport (<code>"0.25 0.5 0.9"</code>)</td></tr>
+              <tr><td><code>data-glass-detent</code></td><td>Opening detent</td></tr>
+              <tr><td><code>data-glass-sheet-bg</code></td><td>On the element that scales back (or a selector on the sheet)</td></tr>
+              <tr><td><code>data-glass-no-dismiss</code></td><td>Throwing it down does not close it</td></tr>
+              <tr><td>API / events</td><td><code>Amo.glass.open(id, detentIndex)</code>, <code>close(id)</code>; <code>amo:detent</code></td></tr>
+            </tbody></table></div>
+            <div class="dos"><div class="do"><h3>Do</h3><ul><li>Give it a heading and <code>aria-labelledby</code>.</li><li>Keep a visible close button too.</li></ul></div><div class="dont"><h3>Don't</h3><ul><li>Open a sheet from a sheet.</li></ul></div></div>
+          </div>
+        </section>
+
+        <!-- ================================================= modal / alert -->
+        <section class="doc" id="modal" aria-labelledby="h-modal">
+          <div class="doc__head">
+            <p class="doc__kicker">Surfaces</p>
+            <h2 id="h-modal">GlassModal &amp; GlassAlert</h2>
+            <p>Native <code>&lt;dialog&gt;</code> elements: real focus trapping, Escape, and the top layer. They spring in, and with <code>data-glass-morph</code> they grow out of the button that opened them.</p>
+          </div>
+          <div class="doc__stage scene scene--sunset">
+            <template>
+<button class="glass-btn amo-glass gl-pill" type="button" data-glass-open="demo-modal">Open modal</button>
+<button class="glass-btn amo-glass gl-pill" type="button" data-glass-open="demo-alert">Delete photo…</button>
+<dialog class="glass-modal amo-glass gl-thick" id="demo-modal" aria-labelledby="demo-modal-title" data-glass-dismiss data-glass-morph>
+  <h2 id="demo-modal-title">Share album</h2>
+  <p>People you invite can see and add photos.</p>
+  <div class="glass-modal__actions">
+    <button class="glass-btn amo-glass gl-pill" type="button" data-glass-close>Cancel</button>
+    <button class="glass-btn amo-glass gl-filled gl-pill" type="button" data-glass-close="ok">Invite</button>
+  </div>
+</dialog>
+<dialog class="glass-alert amo-glass gl-thick" id="demo-alert" role="alertdialog" aria-labelledby="demo-alert-title" aria-describedby="demo-alert-text">
+  <h2 id="demo-alert-title">Delete this photo?</h2>
+  <p id="demo-alert-text">It will be removed from all your devices.</p>
+  <div class="glass-alert__actions">
+    <button class="glass-btn amo-glass gl-pill" type="button" data-glass-close>Cancel</button>
+    <button class="glass-btn amo-glass gl-pill" type="button" data-glass-close="delete" style="color:#ff3b30">Delete</button>
+  </div>
+</dialog>
+            </template>
+          </div>
+          <div class="doc__body">
+            <div class="props-wrap"><table class="props"><caption>Options</caption><thead><tr><th>Name</th><th>Effect</th></tr></thead><tbody>
+              <tr><td><code>[data-glass-open="id"]</code> / <code>[data-glass-close="value"]</code></td><td>Open / close from markup; the value becomes <code>returnValue</code></td></tr>
+              <tr><td><code>data-glass-dismiss</code></td><td>Clicking the backdrop closes the modal</td></tr>
+              <tr><td><code>data-glass-morph</code></td><td>Grow out of the opener</td></tr>
+              <tr><td><code>role="alertdialog"</code></td><td>Alerts ignore Escape unless <code>data-glass-esc</code></td></tr>
+            </tbody></table></div>
+            <div class="dos"><div class="do"><h3>Do</h3><ul><li>Make the destructive button say what it does ("Delete").</li></ul></div><div class="dont"><h3>Don't</h3><ul><li>Use an alert for information that does not need an answer: use a toast.</li></ul></div></div>
+          </div>
+        </section>
+
+        <!-- ================================================= menu -->
+        <section class="doc" id="menu" aria-labelledby="h-menu">
+          <div class="doc__head">
+            <p class="doc__kicker">Surfaces</p>
+            <h2 id="h-menu">GlassPopover / ContextMenu: <code>.glass-menu</code></h2>
+            <p>The button becomes the menu: the menu morphs out of it and folds back into it. Right-click (or long-press, or Shift+F10) the photo for a context menu that grows from the pointer. Arrow keys, Home/End, type-ahead and Escape all work.</p>
+          </div>
+          <div class="doc__stage scene scene--candy">
+            <template>
+<button class="glass-btn amo-glass gl-pill" type="button" data-glass-menu="demo-menu-1"><svg class="i"><use href="#i-more" /></svg>Options</button>
+<div class="glass-menu amo-glass gl-thick" id="demo-menu-1" role="menu" aria-label="Options" hidden>
+  <button class="glass-menu__item" role="menuitem" type="button">Copy<svg class="i"><use href="#i-copy" /></svg></button>
+  <button class="glass-menu__item" role="menuitem" type="button">Share<svg class="i"><use href="#i-share" /></svg></button>
+  <button class="glass-menu__item" role="menuitemcheckbox" aria-checked="true" type="button">Favourite</button>
+  <hr class="glass-menu__sep" />
+  <button class="glass-menu__item gl-danger" role="menuitem" type="button">Delete<svg class="i"><use href="#i-trash" /></svg></button>
+</div>
+<div data-glass-contextmenu="demo-menu-2" aria-label="Photo, press Shift+F10 for actions" role="img" style="width:220px;height:150px;border-radius:24px;background:linear-gradient(135deg,#19d3a6,#3c7dff);display:grid;place-items:center;font-weight:700;color:#fff">Right-click me</div>
+<div class="glass-menu amo-glass gl-thick" id="demo-menu-2" role="menu" aria-label="Photo" hidden>
+  <button class="glass-menu__item" role="menuitem" type="button">Open</button>
+  <button class="glass-menu__item" role="menuitem" type="button">Save to Photos<svg class="i"><use href="#i-download" /></svg></button>
+  <button class="glass-menu__item" role="menuitem" type="button">Copy<svg class="i"><use href="#i-copy" /></svg></button>
+</div>
+            </template>
+          </div>
+          <div class="doc__body">
+            <div class="props-wrap"><table class="props"><caption>Options</caption><thead><tr><th>Name</th><th>Effect</th></tr></thead><tbody>
+              <tr><td><code>[data-glass-menu="id"]</code></td><td>On the trigger; sets <code>aria-haspopup</code>, <code>aria-expanded</code></td></tr>
+              <tr><td><code>[data-glass-contextmenu="id"]</code></td><td>On a region; right-click, long-press, ContextMenu key</td></tr>
+              <tr><td><code>menuitemcheckbox</code></td><td>Toggles <code>aria-checked</code></td></tr>
+              <tr><td><code>data-glass-keep-open</code></td><td>On an item: choosing it keeps the menu open</td></tr>
+              <tr><td>Events</td><td><code>amo:select</code> (<code>detail.item</code>), <code>amo:open</code>, <code>amo:close</code></td></tr>
+            </tbody></table></div>
+            <div class="dos"><div class="do"><h3>Do</h3><ul><li>Keep destructive items last, after a separator.</li></ul></div><div class="dont"><h3>Don't</h3><ul><li>Hide an action only in a context menu: it has to be reachable elsewhere.</li></ul></div></div>
+          </div>
+        </section>
+
+        <!-- ================================================= toast tooltip -->
+        <section class="doc" id="toast" aria-labelledby="h-toast">
+          <div class="doc__head">
+            <p class="doc__kicker">Surfaces</p>
+            <h2 id="h-toast">GlassToast &amp; GlassTooltip</h2>
+            <p>Toasts grow out of a small island-shaped pill at the top of the screen and fold back into it (polite live region; hovering or focusing pauses the timer). Tooltips spring out of their anchor on hover and on keyboard focus.</p>
+          </div>
+          <div class="doc__stage scene">
+            <template>
+<button class="glass-btn amo-glass gl-filled gl-pill" type="button" id="demo-toast">Show toast</button>
+<button class="glass-btn amo-glass gl-pill" type="button" id="demo-toast-2">Toast with action</button>
+<button class="glass-btn amo-glass gl-icon" type="button" aria-label="Download" data-glass-tip="Download a copy"><svg class="i"><use href="#i-download" /></svg></button>
+<button class="glass-btn amo-glass gl-icon" type="button" aria-label="Bookmark" data-glass-tip="Save for later"><svg class="i"><use href="#i-bookmark" /></svg></button>
+            </template>
+          </div>
+          <div class="doc__body">
+            <div class="props-wrap"><table class="props"><caption>API</caption><thead><tr><th>Name</th><th>Effect</th></tr></thead><tbody>
+              <tr><td><code>Amo.glass.toast({ title, message, icon, duration, action })</code></td><td>Returns <code>{ close() }</code>; <code>duration: 0</code> stays until closed</td></tr>
+              <tr><td><code>data-glass-tip="text"</code></td><td>Tooltip, wired with <code>aria-describedby</code></td></tr>
+            </tbody></table></div>
+            <div class="dos"><div class="do"><h3>Do</h3><ul><li>Keep toasts to one line plus an optional action.</li></ul></div><div class="dont"><h3>Don't</h3><ul><li>Put essential information only in a tooltip.</li></ul></div></div>
+          </div>
+        </section>
+
+        <!-- ================================================= widgets -->
+        <section class="doc" id="widgets" aria-labelledby="h-widgets">
+          <div class="doc__head">
+            <p class="doc__kicker">Surfaces</p>
+            <h2 id="h-widgets">GlassWidget tiles: <code>.glass-widgets</code></h2>
+            <p>Home-screen style tiles for dashboards, 1×1, 2×1 and 2×2. Each tile is a size container, so its type scales with the tile.</p>
+          </div>
+          <div class="doc__stage scene scene--sea" style="display:block">
+            <template>
+<div class="glass-widgets" style="max-width:640px;margin:auto">
+  <div class="glass-widget amo-glass gl-md" data-glass-adaptive>
+    <span class="glass-widget__label">Lisbon</span><span class="glass-widget__big">21&deg;</span>
+    <span class="glass-widget__meta">Sunny &middot; H 24&deg; L 16&deg;</span>
+  </div>
+  <div class="glass-widget amo-glass" data-glass-adaptive>
+    <span class="glass-widget__label">Move</span><div class="glass-ring" style="--p:.72;--ring:#ff375f" role="img" aria-label="72 percent of goal"></div>
+    <span class="glass-widget__meta">412 / 570 kcal</span>
+  </div>
+  <div class="glass-widget amo-glass" data-glass-adaptive>
+    <span class="glass-widget__label">Steps</span><span class="glass-widget__big">8,204</span>
+    <span class="glass-widget__meta">+12% vs yesterday</span>
+  </div>
+  <div class="glass-widget amo-glass gl-md" data-glass-adaptive>
+    <span class="glass-widget__label">Next up</span><span style="font-weight:700;font-size:1.1rem">Design review</span>
+    <span class="glass-widget__meta">10:30 &middot; Room 4</span>
+  </div>
+</div>
+            </template>
+          </div>
+          <div class="doc__body">
+            <div class="props-wrap"><table class="props"><caption>Classes</caption><thead><tr><th>Name</th><th>Effect</th></tr></thead><tbody>
+              <tr><td><code>.gl-md</code> / <code>.gl-lg</code></td><td>2×1 / 2×2 tiles</td></tr>
+              <tr><td><code>.glass-ring</code> + <code>--p</code>, <code>--ring</code></td><td>Progress ring</td></tr>
+            </tbody></table></div>
+            <div class="dos"><div class="do"><h3>Do</h3><ul><li>One number per tile, large.</li></ul></div><div class="dont"><h3>Don't</h3><ul><li>Rely on the ring's colour alone: say the value.</li></ul></div></div>
+          </div>
+        </section>
+
+        <!-- ================================================= support -->
+        <section class="doc" id="support" aria-labelledby="h-support">
+          <div class="doc__head">
+            <p class="doc__kicker">Support</p>
+            <h2 id="h-support">Tiers and browsers</h2>
+            <p>The engine picks a tier from feature support, CPU cores, device memory, Save-Data and a 40-frame probe, and you can override it with <code>Amo.glass.configure({ tier })</code>. While anything animates, a governor watches real frame times: if they stay under 48 fps it first stops the ambient light, then steps the tier down (and remembers it for the session). Everything degrades to frosted glass, then to a solid surface.</p>
+          </div>
+          <div class="props-wrap">
+            <table class="matrix">
+              <thead><tr><th>Browser</th><th>Tier it gets</th><th>What you see</th></tr></thead>
+              <tbody>
+                <tr><td>Chrome / Edge / Opera / Brave, desktop</td><td><span class="tier tier--ultra">ultra</span></td><td>Refraction + dispersion, live light, merging droplets</td></tr>
+                <tr><td>Chrome Android, Android WebView, Capacitor, PWA (mid-range)</td><td><span class="tier tier--high">high</span> (lower if the governor sees jank)</td><td>Refraction, tilt-driven light</td></tr>
+                <tr><td>Safari macOS / iOS, all iOS browsers</td><td><span class="tier tier--medium">medium</span></td><td>Frost, tint, rim and highlight; no SVG refraction</td></tr>
+                <tr><td>Firefox</td><td><span class="tier tier--medium">medium</span></td><td>Frost, tint, rim and highlight</td></tr>
+                <tr><td>2 GB devices, slow probe, no backdrop-filter</td><td><span class="tier tier--low">low</span></td><td>Tinted translucent surface</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <footer class="page-foot">
+          <p>Amo Motion Liquid Glass. Original code; no Apple assets, fonts or icons. <a href="index.html">All Amo Motion effects</a> &middot; <a href="app-deck.html">App Deck</a> &middot; <a href="website-deck.html">Website Deck</a></p>
+        </footer>
+      </main>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+        var $ = function (s, r) { return (r || document).querySelector(s); };
+        var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+        /* Each stage's <template> is both the live demo and the copyable markup. */
+        $$(".doc__stage > template").forEach(function (tpl) {
+          var stage = tpl.parentNode;
+          stage.appendChild(tpl.content.cloneNode(true));
+          var src = tpl.innerHTML.replace(/^\n+|\s+$/g, "");
+          var body = stage.parentNode.querySelector(".doc__body");
+          if (!body) return;
+          var details = document.createElement("details");
+          details.className = "doc__code";
+          details.innerHTML = '<summary>Markup</summary><pre><code></code></pre><button class="glass-btn amo-glass gl-pill gl-sm copy" type="button">Copy HTML</button>';
+          details.querySelector("code").textContent = src;
+          details.querySelector(".copy").addEventListener("click", function (ev) {
+            var b = ev.currentTarget;
+            (navigator.clipboard ? navigator.clipboard.writeText(src) : Promise.reject()).then(function () {
+              b.textContent = "Copied";
+              setTimeout(function () { b.textContent = "Copy HTML"; }, 1400);
+            }, function () { b.textContent = "Select the code above"; });
+          });
+          body.insertBefore(details, body.firstChild);
+        });
+
+        /* Environment lab → Amo.glass.configure() */
+        function note() {
+          var g = window.Amo && Amo.glass;
+          if (!g) return;
+          var e = g.env();
+          $("#lab-note").innerHTML = "Running at <b>" + g.tier() + "</b> tier (" + (e.chromium ? "Chromium: SVG refraction available" : "no SVG backdrop refraction in this engine") + "), light: <b>" + document.documentElement.getAttribute("data-glass-light") + "</b>. Detected: " + e.detected + ".";
+        }
+        document.addEventListener("change", function (ev) {
+          var t = ev.target, g = window.Amo && Amo.glass;
+          if (!g) return;
+          if (t.name === "theme") g.configure({ theme: t.value });
+          else if (t.name === "tier") g.configure({ tier: t.value });
+          else if (t.name === "light") {
+            if (t.value === "tilt") g.requestTilt().then(function (ok) { if (!ok) g.configure({ light: "drift" }); note(); });
+            else g.configure({ light: t.value });
+          } else if (t.id === "opt-rt") g.configure({ reducedTransparency: t.checked ? true : null });
+          else if (t.id === "opt-pause") document.body.classList.toggle("paused", t.checked);
+          else return;
+          setTimeout(note, 50);
+        });
+
+        /* Material lab: sliders write CSS variables on the sample glass */
+        $$("#material-lab input").forEach(function (input) {
+          input.addEventListener("input", function () {
+            $$("#material-stage > .amo-glass").forEach(function (el) {
+              el.style.setProperty(input.dataset.var, input.value + (input.dataset.unit || ""));
+            });
+            clearTimeout(input._t);
+            input._t = setTimeout(function () { window.Amo && Amo.glass.refresh(); }, 60);
+          });
+        });
+
+        /* Static tab bar: show the scroll-minimised state on demand */
+        document.addEventListener("click", function (ev) {
+          var b = ev.target.closest("#demo-minimize");
+          if (b) {
+            var bar = $("#demo-tabbar"), on = !bar.classList.contains("is-minimized");
+            bar.classList.toggle("is-minimized", on);
+            b.setAttribute("aria-pressed", String(on));
+          }
+          var toastIcon = '<svg class="i"><use href="#i-check" /></svg>';
+          if (ev.target.closest("#demo-toast, #hero-toast")) Amo.glass.toast({ title: "Saved to Photos", message: "3 items added to Lisbon trip", icon: toastIcon });
+          if (ev.target.closest("#demo-toast-2")) Amo.glass.toast({ title: "Message archived", icon: '<svg class="i"><use href="#i-folder" /></svg>', action: { label: "Undo", onClick: function () { Amo.glass.toast({ title: "Restored" }); } } });
+        });
+
+        /* Scroll spy for the sidebar (amo:sync moves its droplet) */
+        var side = $("#docs-sidebar");
+        if (side && "IntersectionObserver" in window) {
+          var links = $$(".glass-sidebar__link", side);
+          var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (en) {
+              if (!en.isIntersecting) return;
+              var a = side.querySelector('a[href="#' + en.target.id + '"]');
+              if (!a || a.getAttribute("aria-current")) return;
+              links.forEach(function (l) { l.removeAttribute("aria-current"); });
+              a.setAttribute("aria-current", "page");
+              side.dispatchEvent(new CustomEvent("amo:sync"));
+            });
+          }, { rootMargin: "-30% 0px -60% 0px" });
+          links.forEach(function (a) { var s = document.getElementById(a.hash.slice(1)); if (s) io.observe(s); });
+        }
+        window.addEventListener("load", function () { setTimeout(note, 900); });
+      })();
+    </script>
+    <script src="lib/amo-glass.js"></script>
+  </body>
+</html>

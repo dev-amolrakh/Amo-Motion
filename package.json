@@ -1,13 +1,42 @@
 {
   "name": "amo-motion",
-  "version": "2.0.0",
-  "description": "Amo Motion: a CSS-first motion library of hover effects, toggle groups, switches and floating docks for buttons, cards, text, icons, images, navigation links, badges and list items.",
+  "version": "2.1.0",
+  "description": "Amo Motion: a CSS-first motion library of hover effects, toggle groups, switches and floating docks, plus Liquid Glass: a refracting glass material with spring motion and 25+ app and website components.",
   "license": "MIT",
   "author": "Amol Rakh",
-  "keywords": ["css", "hover", "animation", "micro-interactions", "toggle", "segmented-control", "switch", "dock", "liquid", "gooey", "ui", "frontend", "motion", "web-animation"],
+  "keywords": [
+    "css",
+    "hover",
+    "animation",
+    "micro-interactions",
+    "toggle",
+    "segmented-control",
+    "switch",
+    "dock",
+    "liquid",
+    "gooey",
+    "ui",
+    "frontend",
+    "motion",
+    "web-animation",
+    "liquid-glass",
+    "glassmorphism",
+    "spring",
+    "backdrop-filter",
+    "components"
+  ],
   "main": "src/amo.js",
   "style": "src/amo.css",
-  "files": ["src/amo.css", "src/amo.js"],
+  "types": "src/amo-glass.d.ts",
+  "files": [
+    "src/amo.css",
+    "src/amo.js",
+    "src/amo-glass.css",
+    "src/amo-glass.js",
+    "src/amo-glass.d.ts",
+    "src/react/amo-glass-react.js",
+    "src/react/amo-glass-react.d.ts"
+  ],
   "homepage": "https://amo-hover.vercel.app/",
   "repository": {
     "type": "git",
@@ -15,5 +44,17 @@
   },
   "bugs": {
     "url": "https://github.com/dev-amolrakh/Amo-Motion/issues"
+  },
+  "scripts": {
+    "test": "node --test \"test/*.test.js\"",
+    "demo:sync": "node -e \"for (const f of ['amo-glass.css','amo-glass.js']) require('fs').copyFileSync('src/'+f,'demo/lib/'+f)\""
+  },
+  "peerDependencies": {
+    "react": ">=16.8"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
   }
 }

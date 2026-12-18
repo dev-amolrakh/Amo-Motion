@@ -14,6 +14,7 @@ Amo Motion is a CSS-first motion library for polished web micro-interactions. It
 - 12 toggle groups (segmented controls): slide, spring, liquid goo, elastic stretch, underline, ghost ring, glow, gradient, bloom, flip, neon, vertical
 - 12 switches: classic, squish, liquid, bounce, day/night, cross-to-check, neon, roll, ripple, line, on/off text, radial fill
 - 8 docks: liquid capsule, compact, right-edge tab, dock-to-edge handoff, message stack, magnify, label pop, speed dial
+- **Liquid Glass** (new in 2.1): a refracting, light-catching glass material with spring motion and 25+ components for apps and websites (opt-in `amo-glass.css` / `amo-glass.js`)
 - Card, text, icon, image, navigation, badge, and list interactions
 - CSS-first implementation with minimal JavaScript for pointer-aware effects
 - Custom fill/text colors, duration, easing, and radius through CSS variables
@@ -28,11 +29,20 @@ Amo Motion is a CSS-first motion library for polished web micro-interactions. It
 amo-motion/
 ├── src/
 │   ├── amo.css          # Core animation library
-│   └── amo.js           # Optional helpers: pointer effects, docks, goo filters
+│   ├── amo.js           # Optional helpers: pointer effects, docks, goo filters
+│   ├── amo-glass.css    # Liquid Glass material + components (opt-in)
+│   ├── amo-glass.js     # Liquid Glass engine: refraction, light, springs, components
+│   ├── amo-glass.d.ts   # TypeScript types
+│   └── react/           # Optional React wrappers (React is an optional peer)
 ├── demo/
 │   ├── index.html       # Full interactive showcase
-│   └── page.css         # Showcase-only page styles
-├── docs/                # Documentation space
+│   ├── page.css         # Showcase-only page styles
+│   ├── glass.html       # Liquid Glass docs: every component with a live demo
+│   ├── app-deck.html    # Liquid Glass phone app demo
+│   ├── website-deck.html# Liquid Glass landing page demo
+│   └── lib/             # Copies of the glass files for the deployed demo (npm run demo:sync)
+├── docs/                # Documentation (LIQUID-GLASS.md, EFFECTS.md, CUSTOMIZATION.md)
+├── test/                # node --test unit tests (spring, morph and glass math)
 ├── CHANGELOG.md
 ├── CODE_OF_CONDUCT.md
 ├── CONTRIBUTING.md
@@ -146,6 +156,26 @@ Floating capsules of actions. The two-app dock is a toggle group with the dock s
 
 Add `is-floating` to pin a dock to the bottom right of the window (`dk-edge` pins to the right edge).
 
+## Liquid Glass
+
+A glass material that bends the background at its rim, catches light from the pointer or device tilt, and moves on interruptible springs, plus components built from it: header, tab bar, dock, sidebar, toolbar, breadcrumb, buttons, FAB, toggle, slider, segmented control, search, stepper, checkbox, chips, cards, panels, sheets, modals, alerts, menus, tooltips, toasts and widgets.
+
+```html
+<link rel="stylesheet" href="src/amo-glass.css" />
+<script src="src/amo-glass.js" defer></script>
+
+<button class="glass-btn amo-glass gl-pill">Share</button>
+<div class="amo-glass gl-thick" data-glass-adaptive>Any glass surface</div>
+```
+
+```js
+Amo.createLiquidGlass(el, { preset: "clear", refraction: 0.8 });
+Amo.glass.configure({ tier: "auto", theme: "auto", light: "auto" });
+Amo.glass.toast({ title: "Saved", message: "3 photos added" });
+```
+
+It picks a quality tier per device (ultra / high / medium / low) and steps down by itself if frames drop. It follows reduced motion, reduced transparency, more contrast and forced colours. It is fully separate from `amo.css` / `amo.js`: load it only if you use it. Full guide: [docs/LIQUID-GLASS.md](docs/LIQUID-GLASS.md). Demos: `demo/glass.html`, `demo/app-deck.html`, `demo/website-deck.html`.
+
 ## Pointer-aware effects
 
 Most effects are pure CSS. A small set needs pointer coordinates or JavaScript state. `src/amo.js` automatically initializes these when the script is loaded.
@@ -197,6 +227,8 @@ The demo lets you:
 Amo Motion uses modern CSS features such as custom properties, `:has()` (toggle groups, switches, docks), `color-mix()`, SVG filters, transforms, transitions, animations, `clip-path`, gradients, and 3D transforms. Effects can vary by browser depending on support for individual CSS features.
 
 For production use, test the specific effects you depend on in your browser support matrix.
+
+Liquid Glass refraction needs Chromium (SVG filters in `backdrop-filter`). Safari and Firefox get frosted glass with rim light, and browsers without `backdrop-filter` get a tinted surface. See the tier table in [docs/LIQUID-GLASS.md](docs/LIQUID-GLASS.md).
 
 ## Accessibility notes
 
